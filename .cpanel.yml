@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/cp ./index.html ./terms.html ./wordle-tournament.html ./fortnite-tournament.html ./last-tournament.html $DEPLOYPATH
+    - /bin/cp -R ./assets $DEPLOYPATH
