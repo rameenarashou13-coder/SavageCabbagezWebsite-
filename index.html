@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4">
+  <meta name="description" content="SΛVΛGE CΛBBΛGEZ — streams, games, and Savage Squad community events.">
+  <title>SΛVΛGE CΛBBΛGEZ — Streamer &amp; Savage Squad</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FFY05LFN7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-5FFY05LFN7");
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fbf8fc;
+      --muted: #c1b9ca;
+      --base: #050505;
+      --panel: #111111;
+      --line: rgba(241, 184, 224, .18);
+      --accent: #F1B8E0;
+      --accent-secondary: #B9AEE4;
+      --display: "Segoe UI", Arial, sans-serif;
+      --body: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 86% 12%, rgba(185, 174, 228, .13), transparent 30rem),
+        radial-gradient(ellipse at 15% 50%, rgba(241, 184, 224, .085), transparent 32rem),
+        radial-gradient(ellipse at 78% 88%, rgba(185, 174, 228, .06), transparent 27rem),
+        var(--base);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.5;
+      overflow-x: clip;
+      isolation: isolate;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .page-sparkles {
+      position: fixed;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      inset: 0;
+      mix-blend-mode: screen;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: var(--accent);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: var(--accent);
+      content: "";
+    }
+
+    .site-header {
+      position: fixed;
+      z-index: 10;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 82px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(5, 5, 5, .72);
+      backdrop-filter: blur(10px);
+      padding: 0 max(24px, calc((100vw - 1120px) / 2));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .16em;
+      font-family: var(--body);
+      font-weight: 300;
+      letter-spacing: .12em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .wordmark-pink, .wordmark-lavender {
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px currentColor;
+    }
+
+    .wordmark-pink {
+      color: var(--accent);
+      text-shadow: 0 0 8px currentColor, 0 0 24px rgba(241, 184, 224, .7);
+    }
+
+    .wordmark-lavender {
+      color: var(--accent-secondary);
+      text-shadow: 0 0 8px currentColor, 0 0 24px rgba(185, 174, 228, .72);
+    }
+
+    .brand-wordmark--header { font-size: 1.3rem; letter-spacing: .22em; }
+    .brand-wordmark--inline { font-size: .92em; white-space: nowrap; }
+    .brand-wordmark--footer { font-size: .85rem; }
+
+    .nav {
+      position: absolute;
+      top: 50%;
+      right: max(24px, calc((100vw - 1120px) / 2));
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      transform: translateY(-50%);
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: .83rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+
+    .nav .nav-cta {
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .hero {
+      position: relative;
+      display: flex;
+      width: 100vw;
+      min-height: min(840px, max(620px, 100vh));
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 42% 52% at 20% 27%, rgba(241, 184, 224, .2), transparent 72%),
+        radial-gradient(ellipse 44% 56% at 80% 68%, rgba(185, 174, 228, .22), transparent 72%),
+        var(--base);
+      margin-left: calc(50% - 50vw);
+      padding: 170px max(24px, calc((100vw - 1120px) / 2)) 88px;
+      overflow: hidden;
+      isolation: isolate;
+      text-align: center;
+    }
+
+    .hero::before {
+      position: absolute;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .24) 50%, rgba(0, 0, 0, .68)),
+        linear-gradient(0deg, rgba(0, 0, 0, .88), transparent 38%, rgba(0, 0, 0, .28));
+      content: "";
+      inset: 0;
+    }
+
+    .hero-video {
+      position: absolute;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      inset: 0;
+      object-fit: cover;
+      object-position: center 58%;
+      opacity: .8;
+    }
+
+    .sparkles {
+      position: absolute;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+      inset: 0;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      color: var(--sparkle-color, var(--accent));
+      background: currentColor;
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+      filter: drop-shadow(0 0 7px currentColor);
+      opacity: .8;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .sparkle:nth-child(1) { top: 17%; left: 13%; width: 12px; height: 12px; }
+    .sparkle:nth-child(2) { top: 26%; right: 17%; --sparkle-color: var(--accent-secondary); animation-delay: .6s; }
+    .sparkle:nth-child(3) { top: 68%; left: 21%; --sparkle-color: var(--accent-secondary); animation-delay: 1.2s; }
+    .sparkle:nth-child(4) { top: 73%; right: 13%; width: 12px; height: 12px; animation-delay: 1.8s; }
+    .sparkle:nth-child(5) { top: 42%; left: 8%; width: 6px; height: 6px; --sparkle-color: var(--accent-secondary); animation-delay: .9s; }
+    .sparkle:nth-child(6) { top: 49%; right: 8%; width: 6px; height: 6px; animation-delay: 1.5s; }
+    .page-sparkles .sparkle:nth-child(7) { top: 12%; left: 46%; width: 7px; height: 7px; --sparkle-color: var(--accent-secondary); animation-delay: .4s; }
+    .page-sparkles .sparkle:nth-child(8) { top: 38%; right: 27%; width: 6px; height: 6px; animation-delay: 1.1s; }
+    .page-sparkles .sparkle:nth-child(9) { top: 57%; left: 39%; width: 10px; height: 10px; --sparkle-color: var(--accent-secondary); animation-delay: 1.7s; }
+    .page-sparkles .sparkle:nth-child(10) { top: 88%; left: 56%; width: 7px; height: 7px; animation-delay: .8s; }
+    .page-sparkles .sparkle:nth-child(11) { top: 16%; right: 41%; width: 5px; height: 5px; --sparkle-color: var(--accent-secondary); animation-delay: 1.4s; }
+    .page-sparkles .sparkle:nth-child(12) { top: 83%; right: 29%; width: 9px; height: 9px; animation-delay: .2s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .2; transform: scale(.65) rotate(0deg); }
+      50% { opacity: .9; transform: scale(1.15) rotate(45deg); }
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 900px);
+      transform: translateY(36px);
+    }
+
+    .hero-eyebrow {
+      justify-content: center;
+      font-size: clamp(.95rem, 1.4vw, 1.2rem);
+      letter-spacing: .14em;
+    }
+
+    .hero-eyebrow::before { display: none; }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    .brand-wordmark--hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 22px 0 24px;
+      font-size: clamp(3.6rem, 11vw, 8rem);
+      line-height: .96;
+    }
+
+    .hero-intro {
+      max-width: 610px;
+      margin: 0 auto 30px;
+      color: #eee8f2;
+      font-size: 1.03rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: .83rem;
+      font-weight: 850;
+      letter-spacing: .04em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      background: var(--accent);
+      color: #201523;
+    }
+
+    .button-primary:hover { background: #f8d3ed; }
+
+    .button-outline {
+      border-color: rgba(251, 248, 252, .26);
+      color: var(--ink);
+    }
+
+    .button-outline:hover { border-color: var(--accent); }
+
+    .button .arrow { font-size: 1.15rem; line-height: 0; }
+
+    .video-toggle {
+      position: absolute;
+      z-index: 2;
+      right: max(24px, calc((100vw - 1120px) / 2));
+      bottom: 24px;
+      padding: 9px 13px;
+      border: 1px solid rgba(251, 248, 252, .4);
+      border-radius: 4px;
+      background: rgba(0, 0, 0, .7);
+      color: var(--ink);
+      cursor: pointer;
+      font: 700 .72rem var(--body);
+    }
+
+    .video-toggle:hover { border-color: var(--accent-secondary); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .platform-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .platform {
+      display: flex;
+      min-height: 90px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 20px 24px;
+      text-decoration: none;
+      transition: background .2s ease;
+    }
+
+    .platform > span:first-child { min-width: 0; flex: 1; }
+    .platform + .platform { border-left: 1px solid var(--line); }
+    .platform:nth-child(3n+1) { border-left: 0; }
+    .platform:nth-child(n+4) { border-top: 1px solid var(--line); }
+    .platform:hover { background: rgba(241, 184, 224, .08); }
+
+    .platform-name {
+      font-family: var(--display);
+      font-size: 1.26rem;
+      font-weight: 700;
+      letter-spacing: .035em;
+    }
+
+    .platform-handle {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .76rem;
+      overflow-wrap: anywhere;
+    }
+
+    .platform-arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+    }
+
+    .platform-business {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .platform-business .platform-name {
+      max-width: 100%;
+      font-size: 1.12rem;
+      overflow-wrap: anywhere;
+    }
+
+    .platform-business .platform-handle {
+      margin-top: 0;
+      text-decoration: none;
+    }
+
+    .platform-business .platform-handle:hover { color: var(--accent); }
+
+    .section {
+      padding: 112px 0;
+    }
+
+    .countdown-section {
+      padding: 78px 0 0;
+    }
+
+    .event-overview {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 30px;
+      padding: 28px 32px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .event-overview h2 {
+      margin: 10px 0 6px;
+      font-family: var(--display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: .96;
+      text-transform: uppercase;
+    }
+
+    .event-overview h2 span { color: var(--accent-secondary); }
+    .event-overview p:not(.eyebrow) { margin: 0; color: var(--muted); }
+
+    .countdown {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .countdown-unit {
+      min-width: 62px;
+      padding: 10px 8px;
+      border: 1px solid var(--line);
+      background: rgba(0, 0, 0, .68);
+      text-align: center;
+    }
+
+    .countdown-value {
+      display: block;
+      color: var(--accent);
+      font-family: var(--display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .countdown-label {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .62rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .timezone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .timezone {
+      padding: 17px 19px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .timezone-label {
+      display: block;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .timezone time {
+      display: block;
+      margin-top: 5px;
+      font-family: var(--display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .timezone-day {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 36px;
+    }
+
+    .section-heading h2 {
+      max-width: 620px;
+      margin: 12px 0 0;
+      font-family: var(--display);
+      font-size: clamp(2.7rem, 5.2vw, 4.7rem);
+      font-weight: 700;
+      letter-spacing: -.01em;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 span { color: var(--accent-secondary); }
+
+    .section-note {
+      max-width: 270px;
+      margin: 0 0 3px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .event-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      padding: 48px;
+      overflow: hidden;
+      border: 1px solid rgba(241, 184, 224, .24);
+      background:
+        radial-gradient(ellipse at 85% 50%, rgba(185, 174, 228, .1), transparent 28rem),
+        var(--panel);
+    }
+
+    .event-card::after {
+      position: absolute;
+      top: -70px;
+      right: 180px;
+      width: 280px;
+      height: 460px;
+      border: 1px solid rgba(185, 174, 228, .12);
+      content: "";
+      transform: rotate(35deg);
+    }
+
+    .event-copy { position: relative; z-index: 1; }
+
+    .event-copy h3 {
+      max-width: 630px;
+      margin: 16px 0;
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 5vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.05;
+      text-transform: uppercase;
+    }
+
+    .event-date {
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      letter-spacing: .08em;
+    }
+
+    .event-date::before { display: none; }
+
+    .event-copy > p:not(.eyebrow) {
+      max-width: 540px;
+      margin-bottom: 25px;
+      color: var(--muted);
+    }
+
+    .event-prizes {
+      display: grid;
+      max-width: 760px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0 0 25px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .event-prizes p {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 140px;
+      margin: 0;
+      padding: 20px 24px;
+      border: 1px solid rgba(241, 184, 224, .2);
+      background: rgba(255, 255, 255, .025);
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .event-prizes strong {
+      color: var(--accent);
+      font-size: .82rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .event-prizes .prize-amount {
+      color: var(--accent);
+      font-size: 2rem;
+      letter-spacing: -.03em;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    .tournament-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      align-items: start;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .detail-card {
+      padding: 25px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .detail-card h3 {
+      margin: 0 0 12px;
+      font-family: var(--body);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      -webkit-text-stroke: .45px var(--accent);
+      text-shadow: 0 0 8px rgba(241, 184, 224, .25);
+      text-align: center;
+    }
+
+    .detail-card p, .detail-card li {
+      color: #ded8e2;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .detail-card p:last-child { margin-bottom: 0; }
+    .detail-card ul, .detail-card ol { margin: 0; padding-left: 20px; }
+    .detail-card li + li { margin-top: 7px; }
+    .detail-card strong { color: var(--ink); }
+
+    .score-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 17px 0;
+    }
+
+    .score {
+      display: flex;
+      min-height: 82px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 5px;
+      border: 1px solid var(--line);
+      background: rgba(241, 184, 224, .035);
+      text-align: center;
+    }
+
+    .score strong {
+      display: block;
+      color: var(--accent);
+      font-family: var(--body);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .72rem;
+      line-height: 1.2;
+    }
+
+    .registration { grid-column: 1 / -1; }
+
+    .disclaimer {
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    #squad,
+    #last-tournament,
+    #next-tournament,
+    #coming-up-tournament { display: none; }
+
+    .home-tournament-info {
+      padding: 112px 0;
+    }
+
+    .home-tournament-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 560px);
+      gap: 14px;
+    }
+
+    .home-tournament-card {
+      display: flex;
+      min-height: 230px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .home-tournament-card h3 {
+      margin: 12px 0 8px;
+      font-family: var(--display);
+      font-size: 1.8rem;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .home-tournament-card p { color: var(--muted); }
+    .home-tournament-card .button { align-self: flex-start; }
+
+    .countdown-section { padding: 112px 0 0; }
+
+    main {
+      display: flex;
+      flex-direction: column;
+    }
+
+    main > .hero { order: 1; }
+    main > #channels { order: 2; }
+    main > .home-tournament-info { order: 3; }
+    main > #next-tournament { order: 4; }
+    main > #coming-up-tournament { order: 5; }
+    main > #last-tournament { order: 6; }
+    main > .about { order: 7; }
+    main > .contact-section { order: 8; }
+    main > #squad { order: 9; }
+
+    .coming-up-tournament {
+      padding: 112px 0 0;
+    }
+
+    .coming-up-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 28px;
+      padding: 38px 42px;
+      border: 1px solid rgba(185, 174, 228, .32);
+      background:
+        radial-gradient(ellipse at 82% 45%, rgba(185, 174, 228, .16), transparent 28rem),
+        rgba(255, 255, 255, .035);
+    }
+
+    .coming-up-card h2 {
+      margin: 12px 0 0;
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: .92;
+      text-transform: uppercase;
+    }
+
+    .coming-up-card h2 span {
+      display: block;
+      margin-top: 12px;
+      color: var(--accent-secondary);
+      font-size: .48em;
+      letter-spacing: .08em;
+      line-height: 1.15;
+    }
+
+    .coming-up-card .button { white-space: nowrap; }
+
+    .tournament-prizes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .tournament-prize {
+      padding: 20px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .tournament-prize strong {
+      display: block;
+      color: var(--accent);
+      font-size: .76rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .tournament-prize span {
+      display: block;
+      margin-top: 6px;
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .tournament-notice {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      margin-top: 14px;
+      padding: 22px 24px;
+      background: var(--accent);
+      color: #201523;
+    }
+
+    .tournament-notice strong {
+      display: block;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .tournament-notice p { margin: 4px 0 0; font-weight: 700; }
+
+    .registration-note {
+      margin-top: 14px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .registration-note strong { color: var(--ink); }
+
+    .last-tournament { padding: 112px 0; }
+
+    .winner-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .winner-card {
+      min-height: 145px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .winner-card--first {
+      border-color: rgba(241, 184, 224, .42);
+      background:
+        radial-gradient(ellipse at 75% 50%, rgba(185, 174, 228, .16), transparent 25rem),
+        rgba(255, 255, 255, .035);
+    }
+
+    .winner-place {
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .winner-card h3 {
+      margin: 12px 0 8px;
+      font-family: var(--display);
+      font-size: 1.55rem;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .winner-points {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .winner-prize {
+      display: block;
+      margin-top: 10px;
+      color: var(--accent-secondary);
+      font-size: .86rem;
+      font-weight: 800;
+    }
+
+    .next-event {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      margin-top: 40px;
+      padding: 26px 30px;
+      border-left: 3px solid var(--accent-secondary);
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .next-event h3 {
+      margin: 6px 0 4px;
+      font-family: var(--display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .next-event p:not(.eyebrow) { margin: 0; color: var(--muted); }
+
+    .about {
+      padding: 0 0 105px;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: .55fr 1fr;
+      gap: 80px;
+      padding-top: 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    .about h2 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .about p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .contact-section { padding: 0 0 85px; }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 28px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .contact-card h2 {
+      margin: 8px 0 0;
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 700;
+    }
+
+    .contact-link {
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-emails {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .contact-link:hover { color: var(--accent-secondary); }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      min-height: 75px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-inner p { margin: 0; }
+    .footer-inner strong { color: var(--ink); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 600px); }
+      .site-header {
+        position: fixed;
+        align-items: stretch;
+        min-height: 92px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 18px;
+      }
+      .nav { align-self: stretch; justify-content: flex-end; gap: 16px; position: static; transform: none; }
+      .nav a:not(.nav-cta) { display: none; }
+      .nav .nav-cta { padding: 8px 11px; font-size: .73rem; }
+      .hero {
+        min-height: max(560px, 100svh);
+        padding: 150px 18px 72px;
+      }
+      .brand-wordmark--hero { font-size: clamp(3rem, 13vw, 5.2rem); }
+      .hero-copy { transform: translateY(24px); }
+      .video-toggle { right: 18px; bottom: 18px; }
+      .platform-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .platform { min-height: 76px; padding: 15px; }
+      .platform:nth-child(odd) { border-left: 0; }
+      .platform:nth-child(even) { border-left: 1px solid var(--line); }
+      .platform:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .platform-business { align-items: flex-start; }
+      .section { padding: 78px 0; }
+      .countdown-section { padding-top: 48px; }
+      .event-overview { grid-template-columns: 1fr; padding: 24px; }
+      .countdown { flex-wrap: wrap; }
+      .timezone-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-heading { align-items: start; flex-direction: column; gap: 15px; }
+      .event-card { min-height: auto; grid-template-columns: 1fr; gap: 22px; padding: 32px 25px; }
+      .event-card::after { right: 20px; }
+      .event-prizes { grid-template-columns: 1fr; }
+      .tournament-details { grid-template-columns: 1fr; }
+      .tournament-prizes { grid-template-columns: 1fr; }
+      .tournament-notice { grid-template-columns: 1fr; }
+      .coming-up-tournament { padding: 78px 0 0; }
+      .coming-up-card { grid-template-columns: 1fr; align-items: start; padding: 28px 24px; }
+      .coming-up-card .button { justify-self: start; }
+      .home-tournament-grid { grid-template-columns: 1fr; }
+      .home-tournament-info { padding: 78px 0; }
+      .last-tournament { padding: 78px 0; }
+      .winner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .registration { grid-column: auto; }
+      .next-event { align-items: flex-start; flex-direction: column; padding: 24px; }
+      .about { padding-bottom: 70px; }
+      .about-inner { grid-template-columns: 1fr; gap: 18px; }
+      .contact-card { grid-template-columns: 1fr; gap: 18px; padding: 24px; }
+    }
+
+    @media (max-width: 420px) {
+      .brand-wordmark--header { font-size: .95rem; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .winner-grid { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 17px 0; }
+    }
+
+    @media (max-width: 360px) {
+      .platform-strip { grid-template-columns: 1fr; }
+      .platform-strip .platform { border-left: 0; border-top: 1px solid var(--line); }
+      .platform-strip .platform:first-child { border-top: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-sparkles" aria-hidden="true">
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+  </div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Savage Cabbagez home">
+        <span class="brand-wordmark brand-wordmark--header" aria-label="Savage Cabbagez"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#channels">Channels</a>
+        <a href="wordle-tournament.html" target="_blank" rel="noopener noreferrer">Upcoming Tournament</a>
+        <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+        <a class="nav-cta" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <video class="hero-video" id="hero-video" autoplay muted playsinline loop preload="metadata" aria-hidden="true">
+          <source src="assets/hero-animation.mp4" type="video/mp4">
+        </video>
+        <div class="sparkles" aria-hidden="true">
+          <span class="sparkle"></span>
+          <span class="sparkle"></span>
+          <span class="sparkle"></span>
+          <span class="sparkle"></span>
+          <span class="sparkle"></span>
+          <span class="sparkle"></span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">Streamer • Community host • Savage Squad</p>
+          <h1 class="brand-wordmark brand-wordmark--hero" id="hero-title" aria-label="Savage Cabbagez"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></h1>
+          <p class="hero-intro">Streams, community games, and Savage Squad events. Find your platform and meet the crew.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#channels">Explore channels <span class="arrow" aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Join the squad <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <button class="video-toggle" id="video-toggle" type="button" aria-label="Pause background animation" aria-pressed="false">Pause animation</button>
+        <span class="sr-only" id="video-status" aria-live="polite"></span>
+      </section>
+
+      <section id="channels" aria-label="Streaming channels and business contacts">
+        <div class="platform-strip">
+          <a class="platform" href="https://www.tiktok.com/@savagecabbagez1" target="_blank" rel="noopener noreferrer">
+            <span><span class="platform-name">TikTok</span><span class="platform-handle">@savagecabbagez1</span></span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="platform" href="https://www.twitch.tv/savagecabbagezx" target="_blank" rel="noopener noreferrer">
+            <span><span class="platform-name">Twitch</span><span class="platform-handle">@savagecabbagezx</span></span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="platform" href="https://kick.com/savagevcabbagez" target="_blank" rel="noopener noreferrer">
+            <span><span class="platform-name">Kick</span><span class="platform-handle">@savagevcabbagez</span></span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="platform" href="https://www.youtube.com/@savagecabbagez" target="_blank" rel="noopener noreferrer">
+            <span><span class="platform-name">YouTube</span><span class="platform-handle">@savagecabbagez</span></span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="platform" href="https://www.instagram.com/savagecabbagez_/" target="_blank" rel="noopener noreferrer">
+            <span><span class="platform-name">Instagram</span><span class="platform-handle">@savagecabbagez_</span></span>
+            <span class="platform-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="platform platform-business">
+            <span class="platform-name">Business &amp; Collaborations</span>
+            <a class="platform-handle" href="mailto:collab@savagecabbagez.com">collab@savagecabbagez.com</a>
+            <a class="platform-handle" href="mailto:business@savagecabbagez.com">business@savagecabbagez.com</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-tournament-info" aria-labelledby="tournaments-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Savage Squad events</p>
+            <h2 id="tournaments-title">Tournaments<br><span>On the horizon</span></h2>
+          </div>
+          <p class="section-note">Visit the tournament tabs for event details. Game rules and terms will be available on their dedicated pages.</p>
+        </div>
+        <div class="home-tournament-grid">
+          <article class="home-tournament-card">
+            <div>
+              <p class="eyebrow">Next · January 2027</p>
+              <h3>Wordle Tournament</h3>
+              <p>Saturday 9 January · Free entry · 20 spots · $100, $50 and $30 prizes.</p>
+            </div>
+            <a class="button button-primary" href="wordle-tournament.html" target="_blank" rel="noopener noreferrer">View tournament <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section last-tournament" id="last-tournament" aria-labelledby="last-tournament-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Savage Squad · Previous event</p>
+            <h2 id="last-tournament-title">Last tournament<br><span>Winners</span></h2>
+          </div>
+          <p class="section-note">MW4 Free-For-All — final standings and prizes.</p>
+        </div>
+        <div class="winner-grid" aria-label="Last tournament winners">
+          <article class="winner-card winner-card--first">
+            <span class="winner-place">1st place</span>
+            <h3>Atomix</h3>
+            <span class="winner-points">71 points</span>
+            <span class="winner-prize">$100 · Amazon gift card</span>
+          </article>
+          <article class="winner-card">
+            <span class="winner-place">2nd place</span>
+            <h3>Ghosty</h3>
+            <span class="winner-points">51 points</span>
+            <span class="winner-prize">$50 · Amazon gift card</span>
+          </article>
+          <article class="winner-card">
+            <span class="winner-place">3rd place</span>
+            <h3>Stalls</h3>
+            <span class="winner-points">36 points</span>
+            <span class="winner-prize">$20 · Amazon gift card</span>
+          </article>
+          <article class="winner-card">
+            <span class="winner-place">4th place</span>
+            <h3>Crest</h3>
+            <span class="winner-points">24 points</span>
+            <span class="winner-prize">$20 · Amazon gift card</span>
+          </article>
+          <article class="winner-card">
+            <span class="winner-place">5th place</span>
+            <h3>Pom</h3>
+            <span class="winner-points">20 points</span>
+            <span class="winner-prize">$20 · Visa gift card</span>
+          </article>
+          <article class="winner-card">
+            <span class="winner-place">6th place</span>
+            <h3>Addicted</h3>
+            <span class="winner-points">12 points</span>
+            <span class="winner-prize">$20 · Visa gift card</span>
+          </article>
+          <article class="winner-card">
+            <span class="winner-place">7th place</span>
+            <h3>Delly</h3>
+            <span class="winner-points">10 points</span>
+            <span class="winner-prize">$20 · Xbox gift card</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="countdown-section" id="next-tournament" aria-labelledby="countdown-title">
+        <div class="event-overview">
+          <div>
+            <p class="eyebrow">Next up • Savage Squad monthly giveaway</p>
+            <h2 id="countdown-title">Wordle <span>Tournament</span></h2>
+            <p>Saturday, 9 January 2027 · Free entry</p>
+          </div>
+          <a class="button button-primary" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Register on Discord <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="timezone-grid" aria-label="Tournament start times by timezone">
+          <div class="timezone">
+            <span class="timezone-label">Australia · AEDT</span>
+            <time datetime="2027-01-09T14:00:00+11:00">2:00 PM</time>
+            <span class="timezone-day">Saturday · Jan 9</span>
+          </div>
+          <div class="timezone">
+            <span class="timezone-label">New Zealand · NZDT</span>
+            <time datetime="2027-01-09T16:00:00+13:00">4:00 PM</time>
+            <span class="timezone-day">Saturday · Jan 9</span>
+          </div>
+          <div class="timezone">
+            <span class="timezone-label">US Central · CST</span>
+            <time datetime="2027-01-08T21:00:00-06:00">9:00 PM</time>
+            <span class="timezone-day">Friday · Jan 8</span>
+          </div>
+          <div class="timezone">
+            <span class="timezone-label">United Kingdom · GMT</span>
+            <time datetime="2027-01-09T03:00:00+00:00">3:00 AM</time>
+            <span class="timezone-day">Saturday · Jan 9</span>
+          </div>
+        </div>
+        <div class="tournament-prizes" aria-label="Tournament prizes">
+          <div class="tournament-prize"><strong>1st prize</strong><span>$100 AUD</span></div>
+          <div class="tournament-prize"><strong>2nd prize</strong><span>$50 AUD</span></div>
+          <div class="tournament-prize"><strong>3rd prize</strong><span>$30 AUD</span></div>
+        </div>
+        <div class="tournament-notice">
+          <div>
+            <strong>Only 20 spots!</strong>
+            <p>First in, best dressed. Waitlist for cancellations on the day.</p>
+          </div>
+          <span>Free entry</span>
+        </div>
+        <p class="registration-note"><strong>Registration closes Friday 8 January 2027.</strong> Register in the Savage Squad Discord “Events” page under “TIKTOK”. Registered players will be invited to a Discord VC.</p>
+      </section>
+
+      <section class="coming-up-tournament" id="coming-up-tournament" aria-labelledby="coming-up-title">
+        <div class="coming-up-card">
+          <div>
+            <p class="eyebrow">Coming up · February 2027</p>
+            <h2 id="coming-up-title">Savage Squad Tournament<span>FORTNITE Dessert War Zone Tournament</span></h2>
+          </div>
+          <a class="button button-outline" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Get updates <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section" id="squad" aria-labelledby="squad-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Savage Squad monthly giveaway</p>
+            <h2 id="squad-title">The details.<br><span>Know the game.</span></h2>
+          </div>
+          <p class="section-note">Eight games across four weapon classes, played on Oceania and North America servers.</p>
+        </div>
+        <div class="event-card">
+          <div class="event-copy">
+            <p class="eyebrow event-date">Saturday 05 Dec · 2:00 PM AEDT</p>
+            <h3>MW4 Free-For-All</h3>
+            <p>Eight matches across four weapon classes on Oceania and North America servers.</p>
+            <div class="event-prizes" aria-label="Tournament prizes">
+              <p><strong>1st place</strong><span class="prize-amount">$100</span><span>voucher of your choice</span></p>
+              <p><strong>2nd place</strong><span class="prize-amount">$50</span><span>voucher of your choice</span></p>
+            </div>
+            <a class="button button-primary" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Join the Discord <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="tournament-details">
+          <article class="detail-card">
+            <h3>Match format</h3>
+            <ul>
+              <li><strong>8 games total</strong> — 2 games per class.</li>
+              <li>Snipers, SMGs, ARs, and shotguns.</li>
+              <li>Each class has one Oceania and one North America server game.</li>
+              <li>Maps will be decided closer to the event based on registrations.</li>
+            </ul>
+          </article>
+          <article class="detail-card">
+            <h3>How scoring works</h3>
+            <p>Earn points for your placement in each game. The highest total after all 8 games wins.</p>
+            <div class="score-list" aria-label="Points awarded for each placement">
+              <div class="score"><strong>10</strong><span>1st</span></div>
+              <div class="score"><strong>7</strong><span>2nd</span></div>
+              <div class="score"><strong>5</strong><span>3rd</span></div>
+              <div class="score"><strong>3</strong><span>4th</span></div>
+              <div class="score"><strong>1</strong><span>5th+</span></div>
+            </div>
+            <p>Tie-breaker: a 1v1 with rules agreed by both players.</p>
+          </article>
+          <article class="detail-card">
+            <h3>Game rules</h3>
+            <ul>
+              <li>Use guns from the current round's weapon class only; no lethals, tacticals, or field upgrades.</li>
+              <li>Marksman rifles are not snipers, except the Mosin-Nagant.</li>
+              <li>Mini map and killstreaks are off; any perks are allowed.</li>
+              <li>Cheating, teaming, or breaking game, chat, or voice rules means disqualification.</li>
+            </ul>
+          </article>
+          <article class="detail-card">
+            <h3>Roll call</h3>
+            <p>Be in the <strong>SAVAGE SQUAD WAITING ROOM</strong> at least 15 minutes before the start. If you miss roll call, you cannot play. Read the game chat and server rules before joining.</p>
+          </article>
+          <article class="detail-card registration">
+            <h3>How to register</h3>
+            <ol>
+              <li><a href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Join the Savage Squad Discord</a>.</li>
+              <li>On the left-hand side of the Discord server, open the <strong>Events</strong> tab under <strong>TIKTOK</strong>.</li>
+              <li>Vote <strong>REGISTER</strong> to enter.</li>
+            </ol>
+            <p><strong>Registration deadline:</strong> Friday, 4 December, 5:00 PM AEDT · 7:00 PM NZDT · 12:00 AM US Central.</p>
+          </article>
+        </div>
+        <p class="disclaimer">The first-place $100 voucher and second-place $50 voucher are each awarded in AUD or USD depending on the winner’s location. This giveaway is run by Savage Squad and is not sponsored, endorsed, or administered by TikTok, Discord, Twitch, Kick, YouTube, or Activision. Please check the Discord for any event updates.</p>
+        <p class="disclaimer"><a href="terms.html">Read the full giveaway terms</a>.</p>
+
+        <aside class="next-event" aria-labelledby="next-event-title">
+          <div>
+            <p class="eyebrow">Coming next</p>
+            <h3 id="next-event-title">Wordle Tournament</h3>
+            <p>Details, date, and registration information will be announced in the Discord EVENTS tab.</p>
+          </div>
+          <a class="button button-outline" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Get updates <span class="arrow" aria-hidden="true">↗</span></a>
+        </aside>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <div class="about-inner">
+          <h2 id="about-title">Games. Giveaways.<br>Good company.</h2>
+          <p>I’m <span class="brand-wordmark brand-wordmark--inline" aria-label="Savage Cabbagez"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></span>: streamer, gamer, and host of Savage Squad community events. Whether you’re here for the gameplay or the community, pull up a chair and make yourself at home.</p>
+        </div>
+      </section>
+
+      <section class="contact-section" aria-labelledby="contact-title">
+        <div class="contact-card">
+          <div>
+            <p class="eyebrow">Work with <span class="brand-wordmark brand-wordmark--inline" aria-label="Savage Cabbagez"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></span></p>
+            <h2 id="contact-title">Business &amp; collaborations</h2>
+          </div>
+          <div class="contact-emails">
+            <a class="contact-link" href="mailto:collab@savagecabbagez.com">collab@savagecabbagez.com</a>
+            <a class="contact-link" href="mailto:business@savagecabbagez.com">business@savagecabbagez.com</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p><strong class="brand-wordmark brand-wordmark--footer" aria-label="Savage Cabbagez"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></strong> &nbsp;|&nbsp; Play loud. Stay savage.</p>
+        <p>© <span id="year">2026</span> <span class="brand-wordmark brand-wordmark--footer" aria-label="Savage Cabbagez"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></span></p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    if (!window.location.hash && "scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+      window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
+    }
+
+    const heroVideo = document.getElementById("hero-video");
+    const videoToggle = document.getElementById("video-toggle");
+    const videoStatus = document.getElementById("video-status");
+    function updateVideoToggle(isPaused) {
+      videoToggle.textContent = isPaused ? "Play animation" : "Pause animation";
+      videoToggle.setAttribute("aria-label", isPaused ? "Play background animation" : "Pause background animation");
+      videoToggle.setAttribute("aria-pressed", String(isPaused));
+    }
+
+    async function playHeroVideo() {
+      try {
+        await heroVideo.play();
+        videoStatus.textContent = "";
+        updateVideoToggle(false);
+      } catch {
+        updateVideoToggle(true);
+        videoStatus.textContent = "The background animation could not be played in this browser.";
+      }
+    }
+
+    videoToggle.addEventListener("click", () => {
+      if (heroVideo.paused) {
+        playHeroVideo();
+      } else {
+        heroVideo.pause();
+        updateVideoToggle(true);
+      }
+    });
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroVideo.pause();
+      updateVideoToggle(true);
+    } else if (heroVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
+      playHeroVideo();
+    } else {
+      heroVideo.addEventListener("canplay", playHeroVideo, { once: true });
+    }
+
+    heroVideo.addEventListener("error", () => {
+      videoStatus.textContent = "The background animation could not be loaded.";
+      updateVideoToggle(true);
+    });
+
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>

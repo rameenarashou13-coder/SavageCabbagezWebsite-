@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4">
+  <meta name="description" content="Official terms for the Savage Squad MW4 Free-For-All monthly giveaway.">
+  <title>Giveaway Terms — SΛVΛGE CΛBBΛGEZ</title>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5FFY05LFN7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-5FFY05LFN7");
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #fbf8fc;
+      --muted: #c1b9ca;
+      --base: #050505;
+      --panel: #111111;
+      --line: rgba(241, 184, 224, .18);
+      --accent: #F1B8E0;
+      --accent-secondary: #B9AEE4;
+      --body: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 86% 12%, rgba(185, 174, 228, .13), transparent 30rem),
+        radial-gradient(ellipse at 15% 50%, rgba(241, 184, 224, .085), transparent 32rem),
+        radial-gradient(ellipse at 78% 88%, rgba(185, 174, 228, .06), transparent 27rem),
+        var(--base);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.6;
+      isolation: isolate;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .page-sparkles {
+      position: fixed;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      inset: 0;
+      mix-blend-mode: screen;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      color: var(--sparkle-color, var(--accent));
+      background: currentColor;
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+      filter: drop-shadow(0 0 7px currentColor);
+      opacity: .8;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .sparkle:nth-child(1) { top: 17%; left: 13%; width: 12px; height: 12px; }
+    .sparkle:nth-child(2) { top: 26%; right: 17%; --sparkle-color: var(--accent-secondary); animation-delay: .6s; }
+    .sparkle:nth-child(3) { top: 68%; left: 21%; --sparkle-color: var(--accent-secondary); animation-delay: 1.2s; }
+    .sparkle:nth-child(4) { top: 73%; right: 13%; width: 12px; height: 12px; animation-delay: 1.8s; }
+    .sparkle:nth-child(5) { top: 42%; left: 8%; width: 6px; height: 6px; --sparkle-color: var(--accent-secondary); animation-delay: .9s; }
+    .sparkle:nth-child(6) { top: 49%; right: 8%; width: 6px; height: 6px; animation-delay: 1.5s; }
+    .page-sparkles .sparkle:nth-child(7) { top: 12%; left: 46%; width: 7px; height: 7px; --sparkle-color: var(--accent-secondary); animation-delay: .4s; }
+    .page-sparkles .sparkle:nth-child(8) { top: 38%; right: 27%; width: 6px; height: 6px; animation-delay: 1.1s; }
+    .page-sparkles .sparkle:nth-child(9) { top: 57%; left: 39%; width: 10px; height: 10px; --sparkle-color: var(--accent-secondary); animation-delay: 1.7s; }
+    .page-sparkles .sparkle:nth-child(10) { top: 88%; left: 56%; width: 7px; height: 7px; animation-delay: .8s; }
+    .page-sparkles .sparkle:nth-child(11) { top: 16%; right: 41%; width: 5px; height: 5px; --sparkle-color: var(--accent-secondary); animation-delay: 1.4s; }
+    .page-sparkles .sparkle:nth-child(12) { top: 83%; right: 29%; width: 9px; height: 9px; animation-delay: .2s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: .2; transform: scale(.65) rotate(0deg); }
+      50% { opacity: .9; transform: scale(1.15) rotate(45deg); }
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 82px;
+      align-items: center;
+      justify-content: flex-start;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .16em;
+      font-size: 1.16rem;
+      font-weight: 300;
+      letter-spacing: .12em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .wordmark-pink, .wordmark-lavender {
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px currentColor;
+    }
+
+    .wordmark-pink {
+      color: var(--accent);
+      text-shadow: 0 0 8px currentColor, 0 0 24px rgba(241, 184, 224, .7);
+    }
+
+    .wordmark-lavender {
+      color: var(--accent-secondary);
+      text-shadow: 0 0 8px currentColor, 0 0 24px rgba(185, 174, 228, .72);
+    }
+
+    .nav {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      transform: translateY(-50%);
+    }
+
+    .nav a {
+      color: var(--muted);
+      font-size: .83rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+
+    .nav a:hover, .nav a:focus-visible, .nav a[aria-current="page"] { color: var(--accent); }
+
+    .nav .nav-cta {
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    main { padding: 78px 0 100px; }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .page-heading {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(2.25rem, 5vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -.025em;
+      line-height: 1.08;
+    }
+
+    .page-heading p:last-child {
+      max-width: 670px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .terms-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: terms;
+    }
+
+    .term {
+      position: relative;
+      padding: 24px 28px 24px 72px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+      counter-increment: terms;
+    }
+
+    .term::before {
+      position: absolute;
+      top: 23px;
+      left: 26px;
+      color: var(--accent);
+      content: counter(terms, decimal-leading-zero);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .term h2 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .term p {
+      margin: 0;
+      color: #ded8e2;
+      font-size: .98rem;
+      line-height: 1.7;
+    }
+
+    .term strong { color: var(--ink); }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      min-height: 75px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-inner p { margin: 0; }
+    .footer-inner strong { color: var(--ink); }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 600px); }
+      .site-header {
+        align-items: stretch;
+        min-height: 92px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+        padding: 14px 0;
+      }
+      .nav {
+        position: static;
+        flex-wrap: wrap;
+        align-self: stretch;
+        justify-content: flex-end;
+        gap: 14px;
+        transform: none;
+      }
+      .nav a { font-size: .76rem; }
+      .nav .nav-cta { padding: 8px 11px; }
+      main { padding: 56px 0 72px; }
+      .term { padding: 22px 20px 22px 58px; }
+      .term::before { top: 21px; left: 18px; }
+    }
+
+    @media (max-width: 420px) {
+      .brand-wordmark { font-size: .85rem; }
+      .nav { gap: 10px; }
+      .nav a { font-size: .7rem; }
+      .term { padding: 20px 16px 20px 48px; }
+      .term::before { left: 14px; }
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 17px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-sparkles" aria-hidden="true">
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+    <span class="sparkle"></span>
+  </div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Savage Cabbagez home">
+        <span class="brand-wordmark" aria-label="Savage Cabbagez"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="wordle-tournament.html" target="_blank" rel="noopener noreferrer">Wordle Tournament</a>
+        <a href="fortnite-tournament.html" target="_blank" rel="noopener noreferrer">February 2027</a>
+        <a href="last-tournament.html" target="_blank" rel="noopener noreferrer">Last Tournament</a>
+        <a href="terms.html" aria-current="page">Terms &amp; Conditions</a>
+        <a class="nav-cta" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <header class="page-heading">
+        <p class="eyebrow">Savage Squad · Monthly Giveaway #1</p>
+        <h1>MW4 Free-For-All Giveaway Terms</h1>
+        <p>Please read these terms before entering. They apply to the Savage Squad giveaway scheduled for Saturday, 5 December 2026.</p>
+      </header>
+
+      <ol class="terms-list">
+        <li class="term">
+          <h2>Organizer</h2>
+          <p>The giveaway is run by Savage Squad (SavageCabbagez1). It is not sponsored, endorsed, or administered by TikTok, Discord, Twitch, Kick, YouTube, or Activision.</p>
+        </li>
+        <li class="term">
+          <h2>Who can enter</h2>
+          <p>Entry is open worldwide. There is no minimum age set by the giveaway, but entrants must meet the minimum age to use Discord and TikTok in their country. Anyone under 18 should have permission from a parent or guardian.</p>
+        </li>
+        <li class="term">
+          <h2>How to enter</h2>
+          <p>Entry is free. Join the <a href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Savage Squad Discord</a>, then on the left-hand side open the <strong>Events</strong> tab under <strong>TIKTOK</strong> and vote <strong>REGISTER</strong> to enter. Registration closes Friday, 4 December 2026 at 5:00 PM AEDT (7:00 PM NZDT, 12:00 AM US Central). Late entries are not accepted.</p>
+        </li>
+        <li class="term">
+          <h2>The event</h2>
+          <p>The event starts Saturday, 5 December 2026 at 2:00 PM AEDT (4:00 PM NZDT; Friday, 4 December at 9:00 PM US Central). It consists of 8 games: 2 Snipers, 2 SMGs, 2 ARs, and 2 Shotguns. Each weapon class is played once on an Oceania server and once on a North America server. Maps will be decided closer to the event based on registration numbers. Ping and server settings may be adjusted to suit most participants.</p>
+        </li>
+        <li class="term">
+          <h2>Roll call</h2>
+          <p>Players must be in the <strong>SAVAGE SQUAD WAITING ROOM</strong> at least 15 minutes before the start. Anyone who is not there for roll call cannot play.</p>
+        </li>
+        <li class="term">
+          <h2>How the winner is decided</h2>
+          <p>Points are awarded for placement in each game: <strong>1st: 10</strong>, <strong>2nd: 7</strong>, <strong>3rd: 5</strong>, <strong>4th: 3</strong>, and <strong>5th or lower: 1</strong>. The two players with the highest totals after all 8 games take first and second place. A tie affecting a prize position is settled with a 1v1 using rules both players agree on. The organizer’s decision is final.</p>
+        </li>
+        <li class="term">
+          <h2>Game rules</h2>
+          <p>Use guns from that round’s weapon class only. Lethals, tacticals, and field upgrades are not allowed. Marksman rifles do not count as snipers, except the Mosin-Nagant. The mini map and killstreaks are off; any perks are allowed.</p>
+        </li>
+        <li class="term">
+          <h2>Disqualification</h2>
+          <p>Breaking a game rule, cheating, using hacks or mods, teaming, or breaking game chat, server, or voice chat rules results in instant disqualification.</p>
+        </li>
+        <li class="term">
+          <h2>The prizes</h2>
+          <p>First place receives a <strong>$100 voucher of their choice</strong>, and second place receives a <strong>$50 voucher of their choice</strong>. Both vouchers are awarded in AUD or USD depending on the winner’s location. Both winners will be contacted through Discord after the event.</p>
+        </li>
+        <li class="term">
+          <h2>Changes to the event</h2>
+          <p>The organizer may change, delay, or cancel the event if circumstances outside their control arise, such as server problems or too few registrations. Any changes will be announced in the Discord.</p>
+        </li>
+        <li class="term">
+          <h2>Your information</h2>
+          <p>Only your Discord and TikTok usernames are collected, and only to run the giveaway. The winner’s username may be shared on the website and Savage Squad’s social channels.</p>
+        </li>
+      </ol>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p><strong>SΛVΛGE CΛBBΛGEZ</strong> &nbsp;|&nbsp; Play loud. Stay savage.</p>
+        <p>© <span id="year">2026</span> SΛVΛGE CΛBBΛGEZ</p>
+      </div>
+    </footer>
+  </div>
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
