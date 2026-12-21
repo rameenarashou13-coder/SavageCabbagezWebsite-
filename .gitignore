@@ -1,0 +1,2 @@
+config/twitch-config.php
+cache/*.json

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a090b">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4">
+  <title>Channels & Highlights — SΛVΛGE CΛBBΛGEZ</title>
+  <style>
+    :root { color-scheme:dark; --ink:#fbf8fc; --muted:#c1b9ca; --base:#0a090b; --panel:#141316; --line:rgba(241,184,224,.18); --pink:#F1B8E0; --lavender:#B9AEE4; --body:"Segoe UI",Arial,sans-serif; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;min-width:320px;background:radial-gradient(ellipse at 85% 8%,rgba(185,174,228,.12),transparent 30rem),radial-gradient(ellipse at 12% 55%,rgba(241,184,224,.08),transparent 32rem),var(--base);color:var(--ink);font-family:var(--body)}
+    a{color:inherit}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.site-header{position:fixed;z-index:20;top:0;left:0;width:100%;display:flex;align-items:center;min-height:82px;border-bottom:1px solid var(--line);background:rgba(10,9,11,.86);backdrop-filter:blur(10px);padding:0 max(24px,calc((100vw - 1120px)/2))}
+    .brand{text-decoration:none;font-weight:300;letter-spacing:.18em}.wordmark-pink,.wordmark-lavender{-webkit-text-fill-color:transparent;-webkit-text-stroke:1px currentColor}.wordmark-pink{color:var(--pink)}.wordmark-lavender{color:var(--lavender)}
+    .nav{position:absolute;right:max(24px,calc((100vw - 1120px)/2));display:flex;align-items:center;gap:26px}.nav a{color:var(--muted);font-size:.78rem;font-weight:800;text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--pink)}.nav-cta{padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--ink)!important}
+    main{padding-top:82px}.section{padding:96px 0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:36px}.eyebrow{display:flex;align-items:center;gap:10px;margin:0;color:var(--pink);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.eyebrow::before{width:22px;height:2px;background:var(--pink);content:""}.section-heading h1,.section-heading h2{margin:12px 0 0;font-size:clamp(2.8rem,6vw,5.5rem);line-height:.92;text-transform:uppercase}.section-heading h1 span,.section-heading h2 span{color:var(--lavender)}
+    .platform-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:rgba(255,255,255,.025)}.platform{display:flex;min-height:90px;align-items:center;justify-content:space-between;gap:15px;padding:20px 24px;text-decoration:none}.platform+.platform{border-left:1px solid var(--line)}.platform:nth-child(3n+1){border-left:0}.platform:nth-child(n+4){border-top:1px solid var(--line)}.platform:hover{background:rgba(241,184,224,.08)}.platform-name{font-size:1.22rem;font-weight:800}.platform-handle{display:block;color:var(--muted);font-size:.76rem}.platform-business{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.platform-business .platform-handle{margin-top:4px;text-decoration:none}
+    .highlights{padding-top:112px}.highlights-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.highlight-card{position:relative;display:block;aspect-ratio:16/9;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;text-decoration:none;cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}.highlight-card:hover,.highlight-card:focus-visible,.highlight-card.is-active{border-color:var(--pink);box-shadow:0 0 22px rgba(241,184,224,.28),0 0 38px rgba(185,174,228,.16);transform:translateY(-3px);outline:none}.highlight-card img,.highlight-card iframe{width:100%;height:100%;border:0;object-fit:cover}.highlight-media{position:absolute;inset:0}.highlight-play{position:absolute;z-index:2;top:50%;left:50%;display:grid;width:54px;height:54px;place-items:center;border:1px solid rgba(255,255,255,.5);border-radius:50%;background:rgba(10,9,11,.72);transform:translate(-50%,-50%);font-size:1.35rem}.highlight-card.is-active .highlight-play{display:none}.highlight-meta{position:absolute;z-index:3;right:0;bottom:0;left:0;padding:20px 14px 12px;background:linear-gradient(transparent,rgba(5,5,5,.96));pointer-events:none}.highlight-title{display:block;font-size:.92rem;font-weight:800}.highlight-views{display:block;margin-top:3px;color:var(--muted);font-size:.76rem}.status-message{text-align:center;padding:32px;border:1px solid var(--line);border-radius:16px;color:var(--muted)}.status-message a{color:var(--pink)}
+    .tiktok-area{margin-top:90px}.tiktok-placeholder{min-height:200px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025);padding:30px}.tiktok-placeholder p{color:var(--muted)}
+    @media(max-width:900px){.highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.platform:nth-child(n){border-left:0;border-top:1px solid var(--line)}.platform:nth-child(-n+2){border-top:0}.platform:nth-child(odd){border-right:1px solid var(--line)}}
+    @media(max-width:760px){.wrap{width:min(100% - 36px,600px)}.site-header{align-items:flex-start;flex-direction:column;justify-content:center;padding:14px 18px}.nav{position:static;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.nav a:not(.nav-cta){display:none}.section{padding:72px 0}.section-heading{align-items:flex-start;flex-direction:column}.highlights-grid{grid-template-columns:1fr}.platform-strip{grid-template-columns:1fr}.platform:nth-child(n){border-right:0;border-top:1px solid var(--line)}.platform:first-child{border-top:0}.highlights{padding-top:150px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></a>
+    <nav class="nav" aria-label="Main navigation"><a href="channels.html" aria-current="page">Channels</a><a href="wordle-tournament.html" target="_blank" rel="noopener noreferrer">Upcoming Tournament</a><a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a><a class="nav-cta" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Join Discord ↗</a></nav>
+  </header>
+  <main>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">Watch & follow</p><h1>Channels</h1></div></div>
+        <div class="platform-strip">
+          <a class="platform" href="https://www.tiktok.com/@savagecabbagez1" target="_blank" rel="noopener noreferrer"><span><span class="platform-name">TikTok</span><span class="platform-handle">@savagecabbagez1</span></span><span aria-hidden="true">↗</span></a>
+          <a class="platform" href="https://www.twitch.tv/savagecabbagezx" target="_blank" rel="noopener noreferrer"><span><span class="platform-name">Twitch</span><span class="platform-handle">@savagecabbagezx</span></span><span aria-hidden="true">↗</span></a>
+          <a class="platform" href="https://kick.com/savagevcabbagez" target="_blank" rel="noopener noreferrer"><span><span class="platform-name">Kick</span><span class="platform-handle">@savagevcabbagez</span></span><span aria-hidden="true">↗</span></a>
+          <a class="platform" href="https://www.youtube.com/@savagecabbagez" target="_blank" rel="noopener noreferrer"><span><span class="platform-name">YouTube</span><span class="platform-handle">@savagecabbagez</span></span><span aria-hidden="true">↗</span></a>
+          <a class="platform" href="https://www.instagram.com/savagecabbagez_/" target="_blank" rel="noopener noreferrer"><span><span class="platform-name">Instagram</span><span class="platform-handle">@savagecabbagez_</span></span><span aria-hidden="true">↗</span></a>
+          <div class="platform platform-business"><span class="platform-name">Business &amp; Collaborations</span><a class="platform-handle" href="mailto:collab@savagecabbagez.com">collab@savagecabbagez.com</a><a class="platform-handle" href="mailto:business@savagecabbagez.com">business@savagecabbagez.com</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="highlights">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">Twitch</p><h2>SΛVΛGΣ <span>HIGHLIGHTS</span></h2></div></div>
+        <div id="highlights-grid" class="highlights-grid" aria-live="polite"></div>
+        <div id="highlights-status" class="status-message" hidden></div>
+        <div class="tiktok-area">
+          <div class="section-heading"><div><p class="eyebrow">TikTok</p><h2>Latest on <span>TikTok</span></h2></div></div>
+          <div class="tiktok-placeholder">
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@savagecabbagez1" data-unique-id="savagecabbagez1" data-embed-type="creator" style="max-width:780px;min-width:288px;"><section><a target="_blank" href="https://www.tiktok.com/@savagecabbagez1">@savagecabbagez1</a></section></blockquote>
+            <p>Official TikTok creator profile embed placeholder.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script async src="https://www.tiktok.com/embed.js"></script>
+  <script>
+    const grid = document.getElementById("highlights-grid");
+    const status = document.getElementById("highlights-status");
+    const twitchChannel = "https://www.twitch.tv/savagecabbagezx";
+
+    function formatViews(value) {
+      return new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 }).format(value) + " views";
+    }
+
+    function escapeHtml(value) {
+      const element = document.createElement("div");
+      element.textContent = String(value ?? "");
+      return element.innerHTML;
+    }
+
+    function startPreview(card) {
+      if (card.querySelector("iframe")) return;
+      card.classList.add("is-active");
+      const media = card.querySelector(".highlight-media");
+      media.querySelector("img")?.remove();
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://clips.twitch.tv/embed?clip=${encodeURIComponent(card.dataset.clipId)}&parent=savagecabbagez.com&parent=www.savagecabbagez.com&autoplay=true&muted=true`;
+      iframe.title = `Play ${card.dataset.title}`;
+      iframe.allow = "autoplay; fullscreen";
+      iframe.allowFullscreen = true;
+      media.appendChild(iframe);
+    }
+
+    function stopPreview(card) {
+      card.classList.remove("is-active");
+      card.querySelector("iframe")?.remove();
+      const media = card.querySelector(".highlight-media");
+      if (!media.querySelector("img") && card.dataset.thumbnail) {
+        const img = document.createElement("img");
+        img.src = card.dataset.thumbnail.replace("-preview-480x272.jpg", "-preview-960x544.jpg");
+        img.alt = card.dataset.title;
+        media.appendChild(img);
+      }
+    }
+
+    function bindCard(card) {
+      card.addEventListener("mouseenter", () => startPreview(card));
+      card.addEventListener("mouseleave", () => stopPreview(card));
+      card.addEventListener("focus", () => startPreview(card));
+      card.addEventListener("blur", () => stopPreview(card));
+      card.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.open(card.dataset.url, "_blank", "noopener,noreferrer");
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          window.open(card.dataset.url, "_blank", "noopener,noreferrer");
+        }
+      });
+      card.addEventListener("touchstart", () => startPreview(card), { passive:true });
+    }
+
+    async function loadHighlights() {
+      try {
+        const response = await fetch("/api/twitch-clips.php", { headers:{Accept:"application/json"} });
+        const data = await response.json();
+        if (!response.ok || !Array.isArray(data.clips) || !data.clips.length) throw new Error(data.error || "No clips");
+        data.clips.forEach((clip) => {
+          const card = document.createElement("article");
+          const thumbnail = clip.thumbnail_url || "";
+          const title = escapeHtml(clip.title || "Twitch clip");
+          const imageUrl = thumbnail.replace("-preview-480x272.jpg","-preview-960x544.jpg");
+          card.className = "highlight-card";
+          card.tabIndex = 0;
+          card.role = "link";
+          card.dataset.clipId = clip.id;
+          card.dataset.title = clip.title;
+          card.dataset.url = clip.url;
+          card.dataset.thumbnail = thumbnail;
+          card.setAttribute("aria-label", `${clip.title}, ${formatViews(clip.view_count)}. Open on Twitch.`);
+          card.innerHTML = `<div class="highlight-media"><img src="${imageUrl}" alt="${title}"></div><div class="highlight-play" aria-hidden="true">▶</div><div class="highlight-meta"><span class="highlight-title">${title}</span><span class="highlight-views">${formatViews(clip.view_count)}</span></div>`;
+          bindCard(card);
+          grid.appendChild(card);
+        });
+      } catch {
+        grid.hidden = true;
+        status.hidden = false;
+        status.innerHTML = `Highlights couldn't load right now. <a href="${twitchChannel}" target="_blank" rel="noopener noreferrer">Visit Savage Cabbagez on Twitch</a>.`;
+      }
+    }
+    loadHighlights();
+  </script>
+</body>
+</html>

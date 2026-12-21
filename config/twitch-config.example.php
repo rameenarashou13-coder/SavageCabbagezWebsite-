@@ -1,0 +1,7 @@
+<?php
+
+return [
+    'client_id' => 'YOUR_TWITCH_CLIENT_ID',
+    'client_secret' => 'YOUR_TWITCH_CLIENT_SECRET',
+    'broadcaster_login' => 'savagecabbagezx',
+];
