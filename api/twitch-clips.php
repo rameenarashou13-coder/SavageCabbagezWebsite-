@@ -1,77 +1,201 @@
 <?php
 header('Content-Type: application/json');
 
-$cacheDir = dirname(__DIR__) . '/cache';
+$debug = isset($_GET['debug']) && $_GET['debug'] === '1';
+$publicRoot = dirname(__DIR__);
+$cacheDir = $publicRoot . '/cache';
 $clipsCache = $cacheDir . '/twitch-clips.json';
 $tokenCache = $cacheDir . '/twitch-token.json';
-$configFile = dirname(__DIR__) . '/config/twitch-config.php';
+$configFile = __DIR__ . '/../config/twitch-config.php';
 
 if (!is_dir($cacheDir)) {
     @mkdir($cacheDir, 0755, true);
 }
 
-function respond(array $payload, int $status = 200): void {
+function respond(array $payload, int $status = 200): void
+{
     http_response_code($status);
     echo json_encode($payload, JSON_UNESCAPED_SLASHES);
     exit;
 }
 
-function readJsonFile(string $path): ?array {
-    if (!is_file($path)) return null;
+function readJsonFile(string $path): ?array
+{
+    if (!is_file($path)) {
+        return null;
+    }
     $data = json_decode((string) @file_get_contents($path), true);
     return is_array($data) ? $data : null;
 }
 
-function httpRequest(string $url, array $headers = [], array $postFields = null): array {
-    if (!function_exists('curl_init')) {
-        return ['status' => 0, 'body' => '', 'error' => 'cURL is unavailable'];
+function twitchErrorMessage(array $json, string $fallback): string
+{
+    if (!empty($json['message'])) {
+        return (string) $json['message'];
     }
-    $ch = curl_init($url);
-    if ($ch === false) {
-        return ['status' => 0, 'body' => '', 'error' => 'Could not initialize cURL'];
+    if (!empty($json['error'])) {
+        return (string) $json['error'];
     }
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 15,
-        CURLOPT_HTTPHEADER => $headers,
-    ]);
+    return $fallback;
+}
+
+function streamRequest(string $url, array $headers = [], ?array $postFields = null): array
+{
+    $headersList = array_map(static fn($header) => trim((string) $header), $headers);
+    $options = [
+        'http' => [
+            'method' => $postFields === null ? 'GET' : 'POST',
+            'header' => implode("\r\n", $headersList),
+            'ignore_errors' => true,
+            'timeout' => 15,
+        ],
+        'ssl' => [
+            'verify_peer' => true,
+            'verify_peer_name' => true,
+        ],
+    ];
     if ($postFields !== null) {
-        curl_setopt($ch, CURLOPT_POST, true);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($postFields));
+        $options['http']['content'] = http_build_query($postFields);
     }
-    $body = curl_exec($ch);
-    $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $error = curl_error($ch);
-    curl_close($ch);
-    return ['status' => $status, 'body' => (string) $body, 'error' => $error];
+
+    $http_response_header = [];
+    $context = stream_context_create($options);
+    $body = @file_get_contents($url, false, $context);
+    $status = 0;
+    $responseHeaders = $http_response_header ?: [];
+    foreach ($responseHeaders as $headerLine) {
+        if (preg_match('/^HTTP\/\S+\s+(\d+)/i', $headerLine, $matches)) {
+            $status = (int) $matches[1];
+            break;
+        }
+    }
+
+    return [
+        'status' => $status,
+        'body' => $body === false ? '' : (string) $body,
+        'error' => $body === false ? 'Stream request failed' : '',
+    ];
 }
 
-function fallbackResponse(string $clipsCache, string $message): void {
-    $cached = readJsonFile($clipsCache);
-    if (is_array($cached) && isset($cached['clips']) && is_array($cached['clips']) && count($cached['clips'])) {
-        respond(['clips' => $cached['clips'], 'cached' => true, 'warning' => $message]);
+function httpRequest(string $url, array $headers = [], ?array $postFields = null): array
+{
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        if ($ch !== false) {
+            curl_setopt_array($ch, [
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 15,
+                CURLOPT_HTTPHEADER => $headers,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_MAXREDIRS => 3,
+            ]);
+            if ($postFields !== null) {
+                curl_setopt($ch, CURLOPT_POST, true);
+                curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($postFields));
+            }
+            $body = curl_exec($ch);
+            $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $error = curl_error($ch);
+            curl_close($ch);
+
+            if ($body !== false) {
+                return ['status' => $status, 'body' => (string) $body, 'error' => $error];
+            }
+        }
     }
-    respond(['clips' => [], 'cached' => false, 'error' => $message], 502);
+
+    return streamRequest($url, $headers, $postFields);
 }
 
-$freshClips = readJsonFile($clipsCache);
-if (is_array($freshClips) && isset($freshClips['updated_at'], $freshClips['clips']) &&
-    time() - (int) $freshClips['updated_at'] < 3600 &&
-    is_array($freshClips['clips']) && count($freshClips['clips'])) {
-    respond(['clips' => $freshClips['clips'], 'cached' => true]);
+function cachedClips(string $path): array
+{
+    $cached = readJsonFile($path);
+    return is_array($cached) && is_array($cached['clips'] ?? null) ? $cached['clips'] : [];
+}
+
+function normalFailure(string $clipsCache, string $message, bool $debug, array $debugData = []): void
+{
+    $clips = cachedClips($clipsCache);
+    if ($clips) {
+        $payload = [
+            'clips' => $clips,
+            'cached' => true,
+            'warning' => $message,
+        ];
+        if ($debug) {
+            $payload['debug'] = $debugData;
+        }
+        respond($payload, 200);
+    }
+
+    $payload = [
+        'clips' => [],
+        'cached' => false,
+        'error' => $message,
+    ];
+    if ($debug) {
+        $payload['debug'] = $debugData;
+    }
+    respond($payload, 502);
+}
+
+if (!is_dir($cacheDir)) {
+    @mkdir($cacheDir, 0755, true);
 }
 
 if (!is_file($configFile)) {
-    fallbackResponse($clipsCache, 'Twitch configuration is not installed.');
-}
-$config = require $configFile;
-if (!is_array($config) || empty($config['client_id']) || empty($config['client_secret']) || empty($config['broadcaster_login'])) {
-    fallbackResponse($clipsCache, 'Twitch configuration is incomplete.');
+    normalFailure($clipsCache, 'Twitch configuration is not installed.', $debug, [
+        'step' => 'config file not found',
+        'config_path' => $configFile,
+        'http_status' => null,
+        'twitch_message' => null,
+    ]);
 }
 
-$tokenData = readJsonFile($tokenCache);
+try {
+    $config = require $configFile;
+} catch (Throwable $e) {
+    normalFailure($clipsCache, 'Twitch configuration could not be loaded.', $debug, [
+        'step' => 'config file not found',
+        'config_path' => $configFile,
+        'http_status' => null,
+        'twitch_message' => null,
+    ]);
+}
+
+if (!is_array($config) ||
+    empty($config['client_id']) ||
+    empty($config['client_secret']) ||
+    strpos((string) $config['client_id'], 'YOUR_') === 0 ||
+    strpos((string) $config['client_secret'], 'YOUR_') === 0) {
+    normalFailure($clipsCache, 'Twitch configuration is incomplete.', $debug, [
+        'step' => 'config file not found',
+        'config_path' => $configFile,
+        'http_status' => null,
+        'twitch_message' => null,
+    ]);
+}
+
+$broadcasterLogin = !empty($config['broadcaster_login'])
+    ? (string) $config['broadcaster_login']
+    : 'savagecabbagezx';
+
+if (!$debug) {
+    $freshClips = readJsonFile($clipsCache);
+    if (is_array($freshClips) &&
+        isset($freshClips['updated_at'], $freshClips['clips']) &&
+        time() - (int) $freshClips['updated_at'] < 3600 &&
+        is_array($freshClips['clips']) &&
+        count($freshClips['clips'])) {
+        respond(['clips' => $freshClips['clips'], 'cached' => true]);
+    }
+}
+
 $token = null;
-if (is_array($tokenData) && isset($tokenData['access_token'], $tokenData['expires_at']) && $tokenData['expires_at'] > time() + 300) {
+$tokenData = readJsonFile($tokenCache);
+if (is_array($tokenData) &&
+    isset($tokenData['access_token'], $tokenData['expires_at']) &&
+    $tokenData['expires_at'] > time() + 300) {
     $token = $tokenData['access_token'];
 } else {
     $tokenResponse = httpRequest(
@@ -84,8 +208,15 @@ if (is_array($tokenData) && isset($tokenData['access_token'], $tokenData['expire
         ]
     );
     $tokenJson = json_decode($tokenResponse['body'], true);
+    if (!is_array($tokenJson)) {
+        $tokenJson = [];
+    }
     if ($tokenResponse['status'] !== 200 || empty($tokenJson['access_token'])) {
-        fallbackResponse($clipsCache, 'Twitch authentication failed.');
+        normalFailure($clipsCache, 'Twitch authentication failed.', $debug, [
+            'step' => 'token request failed',
+            'http_status' => $tokenResponse['status'],
+            'twitch_message' => twitchErrorMessage($tokenJson, $tokenResponse['error'] ?: 'Token request failed'),
+        ]);
     }
     $token = $tokenJson['access_token'];
     @file_put_contents($tokenCache, json_encode([
@@ -99,16 +230,24 @@ $helixHeaders = [
     'Authorization: Bearer ' . $token,
 ];
 $userResponse = httpRequest(
-    'https://api.twitch.tv/helix/users?' . http_build_query(['login' => $config['broadcaster_login']]),
+    'https://api.twitch.tv/helix/users?' . http_build_query(['login' => $broadcasterLogin]),
     $helixHeaders
 );
 $userJson = json_decode($userResponse['body'], true);
+if (!is_array($userJson)) {
+    $userJson = [];
+}
 if ($userResponse['status'] !== 200 || empty($userJson['data'][0]['id'])) {
-    fallbackResponse($clipsCache, 'Twitch broadcaster lookup failed.');
+    normalFailure($clipsCache, 'Twitch broadcaster lookup failed.', $debug, [
+        'step' => 'user lookup failed',
+        'username' => $broadcasterLogin,
+        'http_status' => $userResponse['status'],
+        'twitch_message' => twitchErrorMessage($userJson, $userResponse['error'] ?: 'User lookup failed'),
+    ]);
 }
 $broadcasterId = $userJson['data'][0]['id'];
 
-$fetchClips = function (int $days) use ($helixHeaders, $broadcasterId): array {
+$fetchClips = static function (int $days) use ($helixHeaders, $broadcasterId): array {
     $query = http_build_query([
         'broadcaster_id' => $broadcasterId,
         'first' => 20,
@@ -116,25 +255,65 @@ $fetchClips = function (int $days) use ($helixHeaders, $broadcasterId): array {
     ]);
     $response = httpRequest('https://api.twitch.tv/helix/clips?' . $query, $helixHeaders);
     $json = json_decode($response['body'], true);
-    return $response['status'] === 200 && is_array($json) ? ($json['data'] ?? []) : [];
+    return [
+        'clips' => $response['status'] === 200 && is_array($json) ? ($json['data'] ?? []) : [],
+        'response' => $response,
+        'json' => is_array($json) ? $json : [],
+    ];
 };
 
-$clips = $fetchClips(30);
-if (count($clips) < 6) $clips = $fetchClips(365);
+$clips30 = $fetchClips(30);
+$clipsResult = $clips30['clips'];
+$clipsResponse = $clips30['response'];
+$clipsJson = $clips30['json'];
 
-usort($clips, fn($a, $b) => (int) ($b['view_count'] ?? 0) <=> (int) ($a['view_count'] ?? 0));
-$clips = array_slice($clips, 0, 6);
-$result = array_map(fn($clip) => [
-    'id' => $clip['id'] ?? '',
-    'title' => $clip['title'] ?? 'Twitch clip',
-    'view_count' => (int) ($clip['view_count'] ?? 0),
-    'thumbnail_url' => $clip['thumbnail_url'] ?? '',
-    'url' => $clip['url'] ?? '',
-    'created_at' => $clip['created_at'] ?? '',
-], $clips);
+if (count($clipsResult) < 6) {
+    $clips365 = $fetchClips(365);
+    $clipsResult = $clips365['clips'];
+    $clipsResponse = $clips365['response'];
+    $clipsJson = $clips365['json'];
+}
+
+if ($clipsResponse['status'] !== 200 || !is_array($clipsJson) || !array_key_exists('data', $clipsJson)) {
+    normalFailure($clipsCache, 'Twitch clips request failed.', $debug, [
+        'step' => 'clips request failed',
+        'http_status' => $clipsResponse['status'],
+        'twitch_message' => twitchErrorMessage($clipsJson, $clipsResponse['error'] ?: 'Clips request failed'),
+    ]);
+}
+
+usort($clipsResult, static function ($a, $b) {
+    return (int) ($b['view_count'] ?? 0) <=> (int) ($a['view_count'] ?? 0);
+});
+$clipsResult = array_slice($clipsResult, 0, 6);
+$result = array_map(static function ($clip) {
+    return [
+        'id' => $clip['id'] ?? '',
+        'title' => $clip['title'] ?? 'Twitch clip',
+        'view_count' => (int) ($clip['view_count'] ?? 0),
+        'thumbnail_url' => $clip['thumbnail_url'] ?? '',
+        'url' => $clip['url'] ?? '',
+        'created_at' => $clip['created_at'] ?? '',
+    ];
+}, $clipsResult);
 
 if (count($result)) {
-    @file_put_contents($clipsCache, json_encode(['updated_at' => time(), 'clips' => $result], JSON_UNESCAPED_SLASHES));
-    respond(['clips' => $result, 'cached' => false]);
+    @file_put_contents($clipsCache, json_encode([
+        'updated_at' => time(),
+        'clips' => $result,
+    ], JSON_UNESCAPED_SLASHES));
+    $payload = ['clips' => $result, 'cached' => false];
+    if ($debug) {
+        $payload['debug'] = [
+            'step' => 'success',
+            'username' => $broadcasterLogin,
+        ];
+    }
+    respond($payload);
 }
-fallbackResponse($clipsCache, 'Twitch clips are temporarily unavailable.');
+
+normalFailure($clipsCache, 'Twitch clips are temporarily unavailable.', $debug, [
+    'step' => 'clips request failed',
+    'http_status' => $clipsResponse['status'],
+    'twitch_message' => count($clipsResult) ? null : 'No clips returned',
+]);
