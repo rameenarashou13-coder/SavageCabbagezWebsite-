@@ -2,7 +2,7 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/public_html/
-    - /bin/cp ./.htaccess ./index.html ./channels.html ./terms.html ./wordle-tournament.html ./fortnite-tournament.html ./last-tournament.html $DEPLOYPATH
+    - /bin/cp ./.htaccess ./index.html ./channels.html ./privacy-policy.html ./terms.html ./wordle-tournament.html ./fortnite-tournament.html ./last-tournament.html $DEPLOYPATH
     - /bin/mkdir -p $DEPLOYPATH/assets $DEPLOYPATH/api $DEPLOYPATH/config $DEPLOYPATH/cache
     - /bin/cp -R ./assets/. $DEPLOYPATH/assets/
     - /bin/cp -R ./api/. $DEPLOYPATH/api/
