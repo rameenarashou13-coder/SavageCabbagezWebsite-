@@ -128,12 +128,12 @@
 
     .wordmark-pink {
       color: var(--accent);
-      text-shadow: 0 0 8px currentColor, 0 0 24px rgba(241, 184, 224, .7);
+      text-shadow: 0 0 5px currentColor, 0 0 12px rgba(241, 184, 224, .38);
     }
 
     .wordmark-lavender {
       color: var(--accent-secondary);
-      text-shadow: 0 0 8px currentColor, 0 0 24px rgba(185, 174, 228, .72);
+      text-shadow: 0 0 5px currentColor, 0 0 12px rgba(185, 174, 228, .38);
     }
 
     .brand-wordmark--header { font-size: 1.3rem; letter-spacing: .22em; }
@@ -1016,19 +1016,41 @@
       .wrap { width: min(100% - 36px, 600px); }
       .site-header {
         position: fixed;
-        align-items: stretch;
-        min-height: 92px;
-        flex-direction: column;
-        justify-content: center;
-        gap: 12px;
-        padding: 14px 18px;
+        align-items: center;
+        min-height: 112px;
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 18px 10px;
       }
-      .nav { align-self: stretch; justify-content: flex-end; gap: 16px; position: static; transform: none; }
-      .nav a:not(.nav-cta) { display: none; }
-      .nav .nav-cta { padding: 8px 11px; font-size: .73rem; }
+      .brand {
+        position: absolute;
+        top: 10px;
+        left: 18px;
+        align-items: center;
+        height: 30px;
+      }
+      .brand-wordmark--header { font-size: 1rem; letter-spacing: .15em; }
+      .nav {
+        width: 100%;
+        align-self: flex-end;
+        justify-content: space-between;
+        gap: 8px;
+        position: static;
+        transform: none;
+        padding-top: 36px;
+      }
+      .nav a { font-size: .64rem; white-space: nowrap; }
+      .nav .nav-cta { padding: 7px 8px; font-size: .64rem; }
+      .wordmark-pink {
+        text-shadow: 0 0 3px currentColor, 0 0 7px rgba(241, 184, 224, .22);
+      }
+      .wordmark-lavender {
+        text-shadow: 0 0 3px currentColor, 0 0 7px rgba(185, 174, 228, .22);
+      }
       .hero {
         min-height: max(560px, 100svh);
-        padding: 150px 18px 72px;
+        padding: 170px 18px 72px;
       }
       .brand-wordmark--hero { font-size: clamp(3rem, 13vw, 5.2rem); }
       .hero-copy { transform: translateY(24px); }
@@ -1066,7 +1088,10 @@
     }
 
     @media (max-width: 420px) {
-      .brand-wordmark--header { font-size: .95rem; }
+      .brand-wordmark--header { font-size: .9rem; }
+      .nav { gap: 5px; }
+      .nav a { font-size: .58rem; }
+      .nav .nav-cta { padding: 6px 7px; font-size: .58rem; }
       .hero-actions { align-items: stretch; flex-direction: column; }
       .hero-actions .button { width: 100%; }
       .winner-grid { grid-template-columns: 1fr; }
