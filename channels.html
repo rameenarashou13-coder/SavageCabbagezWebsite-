@@ -42,7 +42,7 @@
     </section>
     <section class="highlights">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">Twitch</p><h2>SΛVΛGΣ <span>HIGHLIGHTS</span></h2></div></div>
+        <div class="section-heading"><div><p class="eyebrow">Twitch</p><h2>SΛVΛGΣ <span>HIGHLIGHTS</span></h2><p id="sound-notice" style="margin:10px 0 0;color:var(--muted);font-size:.82rem;">Click once anywhere on the page to enable sound for hover previews.</p></div></div>
         <div id="highlights-grid" class="highlights-grid" aria-live="polite"></div>
         <div id="highlights-status" class="status-message" hidden></div>
         <div class="tiktok-area">
@@ -75,6 +75,7 @@
 
     document.addEventListener("pointerdown", () => {
       audioUnlocked = true;
+      document.getElementById("sound-notice")?.remove();
       if (hoveredCard) {
         const video = hoveredCard.querySelector("video");
         video.muted = false;
