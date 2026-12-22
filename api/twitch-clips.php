@@ -247,12 +247,15 @@ if ($userResponse['status'] !== 200 || empty($userJson['data'][0]['id'])) {
 }
 $broadcasterId = $userJson['data'][0]['id'];
 
-$fetchClips = static function (int $days) use ($helixHeaders, $broadcasterId): array {
-    $query = http_build_query([
+$fetchClips = static function (?int $days) use ($helixHeaders, $broadcasterId): array {
+    $parameters = [
         'broadcaster_id' => $broadcasterId,
         'first' => 20,
-        'started_at' => gmdate(DATE_RFC3339, time() - ($days * 86400)),
-    ]);
+    ];
+    if ($days !== null) {
+        $parameters['started_at'] = gmdate(DATE_RFC3339, time() - ($days * 86400));
+    }
+    $query = http_build_query($parameters);
     $response = httpRequest('https://api.twitch.tv/helix/clips?' . $query, $helixHeaders);
     $json = json_decode($response['body'], true);
     return [
@@ -274,6 +277,13 @@ if (count($clipsResult) < 6) {
     $clipsJson = $clips365['json'];
 }
 
+if (count($clipsResult) === 0) {
+    $clipsAllTime = $fetchClips(null);
+    $clipsResult = $clipsAllTime['clips'];
+    $clipsResponse = $clipsAllTime['response'];
+    $clipsJson = $clipsAllTime['json'];
+}
+
 if ($clipsResponse['status'] === 200 &&
     is_array($clipsJson) &&
     array_key_exists('data', $clipsJson) &&
@@ -288,7 +298,7 @@ if ($clipsResponse['status'] === 200 &&
             'step' => 'clips request succeeded - no clips returned',
             'username' => $broadcasterLogin,
             'http_status' => 200,
-            'twitch_message' => 'No clip records were returned for 30 days, then 365 days.',
+            'twitch_message' => 'No clip records were returned for 30 days, 365 days, or all-time.',
         ];
     }
     respond($payload, 200);
