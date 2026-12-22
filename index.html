@@ -146,7 +146,7 @@
       right: max(24px, calc((100vw - 1120px) / 2));
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 46px;
       transform: translateY(-50%);
     }
 
@@ -166,6 +166,8 @@
       border-radius: 4px;
       color: var(--ink);
     }
+
+    .menu-toggle { display: none; }
 
     .hero {
       position: relative;
@@ -1017,31 +1019,73 @@
       .site-header {
         position: fixed;
         align-items: center;
-        min-height: 112px;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 10px;
-        padding: 12px 18px 10px;
+        min-height: 72px;
+        padding: 12px 18px;
       }
       .brand {
-        position: absolute;
-        top: 10px;
-        left: 18px;
+        position: static;
         align-items: center;
-        height: 30px;
+        height: 36px;
       }
       .brand-wordmark--header { font-size: 1rem; letter-spacing: .15em; }
-      .nav {
-        width: 100%;
-        align-self: flex-end;
-        justify-content: space-between;
-        gap: 8px;
-        position: static;
-        transform: none;
-        padding-top: 36px;
+      .menu-toggle {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        margin-left: auto;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: rgba(255, 255, 255, .035);
+        color: var(--ink);
+        cursor: pointer;
       }
-      .nav a { font-size: .64rem; white-space: nowrap; }
-      .nav .nav-cta { padding: 7px 8px; font-size: .64rem; }
+      .menu-toggle-box {
+        position: relative;
+        width: 18px;
+        height: 14px;
+      }
+      .menu-toggle-box::before,
+      .menu-toggle-box::after,
+      .menu-toggle-box span {
+        position: absolute;
+        left: 0;
+        width: 18px;
+        height: 2px;
+        background: currentColor;
+        content: "";
+        transition: transform .18s ease, opacity .18s ease, top .18s ease;
+      }
+      .menu-toggle-box::before { top: 0; }
+      .menu-toggle-box span { top: 6px; }
+      .menu-toggle-box::after { top: 12px; }
+      .menu-toggle[aria-expanded="true"] .menu-toggle-box::before { top: 6px; transform: rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] .menu-toggle-box span { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] .menu-toggle-box::after { top: 6px; transform: rotate(-45deg); }
+      .nav {
+        position: absolute;
+        top: 71px;
+        right: 18px;
+        left: 18px;
+        width: auto;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 6px;
+        transform: none;
+        border: 1px solid var(--line);
+        background: rgba(5, 5, 5, .98);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, .55);
+        padding: 8px;
+      }
+      .nav.is-open { display: flex; }
+      .nav a {
+        padding: 14px 10px;
+        border: 1px solid rgba(241, 184, 224, .12);
+        font-size: .78rem;
+      }
+      .nav a:last-child { border: 1px solid var(--line); }
+      .nav .nav-cta { margin-top: 2px; padding: 14px 10px; text-align: center; font-size: .78rem; }
       .wordmark-pink {
         text-shadow: 0 0 3px currentColor, 0 0 7px rgba(241, 184, 224, .22);
       }
@@ -1050,7 +1094,14 @@
       }
       .hero {
         min-height: max(560px, 100svh);
-        padding: 170px 18px 72px;
+        padding: 132px 18px 72px;
+      }
+      .hero-eyebrow {
+        max-width: 280px;
+        margin-inline: auto;
+        font-size: .68rem;
+        line-height: 1.35;
+        text-align: left;
       }
       .brand-wordmark--hero { font-size: clamp(3rem, 13vw, 5.2rem); }
       .hero-copy { transform: translateY(24px); }
@@ -1089,16 +1140,34 @@
 
     @media (max-width: 420px) {
       .brand-wordmark--header { font-size: .9rem; }
-      .nav { gap: 5px; }
-      .nav a { font-size: .58rem; }
-      .nav .nav-cta { padding: 6px 7px; font-size: .58rem; }
+      .wrap { width: min(100% - 30px, 600px); }
+      .site-header { padding-inline: 15px; }
+      .nav { right: 15px; left: 15px; }
+      .hero { padding-inline: 15px; }
       .hero-actions { align-items: stretch; flex-direction: column; }
       .hero-actions .button { width: 100%; }
+      .hero-intro { max-width: 330px; margin-inline: auto; }
+      .section-heading h2,
+      .home-tournament-info h2,
+      .last-tournament h2,
+      .countdown-section h2,
+      .about h2,
+      .contact-card h2 { overflow-wrap: anywhere; }
+      .home-tournament-card,
+      .coming-up-card,
+      .event-overview,
+      .next-event { min-width: 0; }
+      .contact-emails { min-width: 0; }
+      .contact-link { max-width: 100%; font-size: .72rem; overflow-wrap: anywhere; }
       .winner-grid { grid-template-columns: 1fr; }
       .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 17px 0; }
     }
 
     @media (max-width: 360px) {
+      .brand-wordmark--header { font-size: .78rem; letter-spacing: .1em; }
+      .hero-eyebrow { font-size: .62rem; }
+      .hero-intro { font-size: .95rem; }
+      .brand-wordmark--hero { font-size: 2.75rem; }
       .platform-strip { grid-template-columns: 1fr; }
       .platform-strip .platform { border-left: 0; border-top: 1px solid var(--line); }
       .platform-strip .platform:first-child { border-top: 0; }
@@ -1134,7 +1203,10 @@
       <a class="brand" href="#" aria-label="Savage Cabbagez home">
         <span class="brand-wordmark brand-wordmark--header" aria-label="Savage Cabbagez"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></span>
       </a>
-      <nav class="nav" aria-label="Main navigation">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open navigation menu">
+        <span class="menu-toggle-box" aria-hidden="true"><span></span></span>
+      </button>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
         <a href="channels.html">Channels</a>
         <a href="wordle-tournament.html" target="_blank" rel="noopener noreferrer">Upcoming Tournament</a>
         <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
@@ -1451,6 +1523,37 @@
         channels.scrollIntoView({ behavior: "smooth", block: "start" });
         history.replaceState(null, "", "#channels");
       });
+    });
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+
+    function setMenu(open) {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      mainNav.classList.toggle("is-open", open);
+    }
+
+    menuToggle.addEventListener("click", () => {
+      setMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    mainNav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!mainNav.classList.contains("is-open")) return;
+      if (event.target.closest(".site-header")) return;
+      setMenu(false);
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) setMenu(false);
     });
 
     const heroVideo = document.getElementById("hero-video");
