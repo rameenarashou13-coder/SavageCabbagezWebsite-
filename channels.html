@@ -70,6 +70,20 @@
       "20261031_DullPeacefulDoveKappaPride-QLPT3dH2zKD8PcqH_source.mp4",
       "20261207_AnimatedFunSeahorseWholeWheat-tB4n5mmdIwzv8Y21_source.mp4"
     ];
+    let audioUnlocked = false;
+    let hoveredCard = null;
+
+    document.addEventListener("pointerdown", () => {
+      audioUnlocked = true;
+      if (hoveredCard) {
+        const video = hoveredCard.querySelector("video");
+        video.muted = false;
+        video.play().catch(() => {
+          video.muted = true;
+          video.play().catch(() => {});
+        });
+      }
+    }, { once: true });
 
     highlights.forEach((fileName, index) => {
       const source = `assets/highlights/${encodeURIComponent(fileName)}`;
@@ -80,9 +94,18 @@
       card.innerHTML = `<div class="highlight-media"><video muted loop playsinline preload="metadata" src="${source}" aria-label="Twitch highlight ${index + 1}"></video><span class="highlight-play" aria-hidden="true">▶</span></div>`;
 
       const video = card.querySelector("video");
-      const play = () => {
+      const play = (allowSound = audioUnlocked) => {
         card.classList.add("is-active");
-        video.play().catch(() => {});
+        video.muted = !allowSound;
+        const attempt = video.play();
+        if (attempt) {
+          attempt.catch(() => {
+            if (!video.muted) {
+              video.muted = true;
+              video.play().catch(() => {});
+            }
+          });
+        }
       };
       const pause = () => {
         card.classList.remove("is-active");
@@ -91,23 +114,34 @@
       };
 
       card.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "touch") play();
+        if (event.pointerType !== "touch") {
+          hoveredCard = card;
+          play();
+        }
       });
       card.addEventListener("pointerleave", (event) => {
-        if (event.pointerType !== "touch") pause();
+        if (event.pointerType !== "touch") {
+          if (hoveredCard === card) hoveredCard = null;
+          pause();
+        }
       });
       card.addEventListener("focus", play);
       card.addEventListener("blur", pause);
       card.addEventListener("touchstart", () => {
         card.classList.contains("is-active") ? pause() : play();
       }, { passive:true });
-      card.addEventListener("click", (event) => {
-        if (event.pointerType !== "touch") window.open(source, "_blank", "noopener,noreferrer");
+      card.addEventListener("click", () => {
+        audioUnlocked = true;
+        hoveredCard = card;
+        video.muted = false;
+        play(true);
       });
       card.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          window.open(source, "_blank", "noopener,noreferrer");
+          audioUnlocked = true;
+          hoveredCard = card;
+          play(true);
         }
       });
       grid.appendChild(card);
