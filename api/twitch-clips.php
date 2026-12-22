@@ -274,6 +274,26 @@ if (count($clipsResult) < 6) {
     $clipsJson = $clips365['json'];
 }
 
+if ($clipsResponse['status'] === 200 &&
+    is_array($clipsJson) &&
+    array_key_exists('data', $clipsJson) &&
+    count($clipsResult) === 0) {
+    $payload = [
+        'clips' => [],
+        'cached' => false,
+        'error' => 'No clips returned for the requested Twitch date ranges.',
+    ];
+    if ($debug) {
+        $payload['debug'] = [
+            'step' => 'clips request succeeded - no clips returned',
+            'username' => $broadcasterLogin,
+            'http_status' => 200,
+            'twitch_message' => 'No clip records were returned for 30 days, then 365 days.',
+        ];
+    }
+    respond($payload, 200);
+}
+
 if ($clipsResponse['status'] !== 200 || !is_array($clipsJson) || !array_key_exists('data', $clipsJson)) {
     normalFailure($clipsCache, 'Twitch clips request failed.', $debug, [
         'step' => 'clips request failed',
@@ -313,7 +333,8 @@ if (count($result)) {
 }
 
 normalFailure($clipsCache, 'Twitch clips are temporarily unavailable.', $debug, [
-    'step' => 'clips request failed',
+    'step' => 'clips request succeeded - no clips returned',
     'http_status' => $clipsResponse['status'],
-    'twitch_message' => count($clipsResult) ? null : 'No clips returned',
+    'username' => $broadcasterLogin,
+    'twitch_message' => 'No clip records were returned',
 ]);
