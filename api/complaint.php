@@ -88,21 +88,37 @@ $staffBody = "Name/username: {$name}\nEmail: {$email}\nPlatform: {$platform}\nTo
 $headers = [
     'From: SavageCabbagez <' . $from . '>',
     'Reply-To: ' . $replyTo,
+    'Return-Path: <' . $from . '>',
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
+    'X-Mailer: PHP/' . phpversion(),
 ];
 $headerString = implode("\r\n", $headers);
 
-$staffSent = @mail('complaints@savagecabbagez.com', $staffSubject, $staffBody, $headerString, '-fno-reply@savagecabbagez.com');
+$staffSent = mail(
+    'complaints@savagecabbagez.com',
+    $staffSubject,
+    $staffBody,
+    $headerString,
+    '-f' . $from
+);
 
 $confirmSubject = 'We received your Savage Squad complaint';
 $confirmBody = "Hi {$name},\n\nThanks - we received your complaint and will reply within 14 days. If the complaint is about tournament results, it must have been sent within 7 days of the tournament.\n\nSavageCabbagez";
 $confirmHeaders = [
     'From: SavageCabbagez <' . $from . '>',
+    'Return-Path: <' . $from . '>',
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
+    'X-Mailer: PHP/' . phpversion(),
 ];
-$visitorSent = @mail($replyTo, $confirmSubject, $confirmBody, implode("\r\n", $confirmHeaders), '-fno-reply@savagecabbagez.com');
+$visitorSent = mail(
+    $replyTo,
+    $confirmSubject,
+    $confirmBody,
+    implode("\r\n", $confirmHeaders),
+    '-f' . $from
+);
 
 if (!$staffSent) {
     redirectWith('error=send');
