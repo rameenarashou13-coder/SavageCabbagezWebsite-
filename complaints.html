@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=4">
+  <title>Disputes &amp; Complaints — SΛVΛGE CΛBBΛGEZ</title>
+  <style>
+    :root{color-scheme:dark;--ink:#fbf8fc;--muted:#c1b9ca;--base:#050505;--line:rgba(241,184,224,.18);--accent:#F1B8E0;--lavender:#B9AEE4;--body:"Segoe UI",Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 85% 8%,rgba(185,174,228,.12),transparent 30rem),radial-gradient(ellipse at 15% 55%,rgba(241,184,224,.08),transparent 32rem),var(--base);color:var(--ink);font-family:var(--body);line-height:1.55}a{color:inherit}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+    .site-header{position:fixed;z-index:20;top:0;left:0;width:100%;display:flex;align-items:center;min-height:82px;border-bottom:1px solid var(--line);background:rgba(5,5,5,.86);backdrop-filter:blur(10px);padding:0 max(24px,calc((100vw - 1120px)/2))}.brand{text-decoration:none;font-weight:300;letter-spacing:.18em}.wordmark-pink,.wordmark-lavender{-webkit-text-fill-color:transparent;-webkit-text-stroke:1px currentColor}.wordmark-pink{color:var(--accent)}.wordmark-lavender{color:var(--lavender)}
+    .nav{position:absolute;right:max(24px,calc((100vw - 1120px)/2));display:flex;align-items:center;gap:24px}.nav a{color:var(--muted);font-size:.78rem;font-weight:800;text-decoration:none}.nav a:hover,.nav a[aria-current]{color:var(--accent)}.nav-cta{padding:10px 14px;border:1px solid var(--line);border-radius:4px;color:var(--ink)!important}
+    main{padding:150px 0 90px}.eyebrow{color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}h1{margin:10px 0 14px;font-size:clamp(2.5rem,6vw,5rem);line-height:.95;text-transform:uppercase}.intro{max-width:760px;color:var(--muted)}.notice{margin:24px 0;padding:18px 20px;border:1px solid var(--line);background:rgba(241,184,224,.08)}.notice.success{border-color:var(--accent);color:var(--ink)}.notice.error{border-color:#e7a0a0}
+    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px;padding:28px;border:1px solid var(--line);background:rgba(255,255,255,.025)}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:.86rem;font-weight:800}input,select,textarea{width:100%;border:1px solid rgba(251,248,252,.22);border-radius:4px;background:#09090a;color:var(--ink);font:inherit;padding:12px 13px}textarea{min-height:180px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:2px}.check{align-items:flex-start;flex-direction:row}.check input{width:auto;margin-top:5px}.honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important}.submit{justify-self:start;border:0;border-radius:4px;background:var(--accent);color:#201523;padding:13px 18px;font:800 .85rem var(--body);text-transform:uppercase;cursor:pointer}.email-preference{margin-top:24px;color:var(--muted)}.email-preference a{color:var(--accent)}
+    @media(max-width:760px){.wrap{width:min(100% - 36px,600px)}.site-header{align-items:flex-start;flex-direction:column;justify-content:center;padding:14px 18px}.nav{position:static;display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.nav a:not(.nav-cta){display:none}main{padding-top:150px}form{grid-template-columns:1fr}.field.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="wordmark-pink">SΛVΛGE</span><span class="wordmark-lavender">CΛBBΛGEZ</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="channels.html" target="_blank" rel="noopener noreferrer">Channels</a>
+      <a href="wordle-tournament.html" target="_blank" rel="noopener noreferrer">Upcoming Tournament</a>
+      <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a>
+      <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      <a href="complaints.html" aria-current="page">Disputes &amp; Complaints</a>
+      <a class="nav-cta" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Join Discord ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <p class="eyebrow">Savage Squad support</p>
+    <h1>Disputes &amp; Complaints</h1>
+    <p class="intro">Had a problem with a Savage Squad tournament? Tell us below and we'll reply within 14 days. Complaints about results must be sent within 7 days of the tournament.</p>
+
+    <div id="form-message" class="notice" role="status" aria-live="polite" hidden></div>
+
+    <form action="api/complaint.php" method="post">
+      <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field">
+        <label for="name">Your name or username</label>
+        <input id="name" name="name" required maxlength="120">
+      </div>
+      <div class="field">
+        <label for="email">Your email</label>
+        <input id="email" name="email" type="email" required maxlength="254">
+      </div>
+      <div class="field">
+        <label for="platform">Platform</label>
+        <select id="platform" name="platform" required>
+          <option value="">Choose a platform</option>
+          <option>TikTok</option>
+          <option>Twitch</option>
+          <option>Kick</option>
+          <option>YouTube</option>
+          <option>Discord</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="tournament">Tournament name and date</label>
+        <input id="tournament" name="tournament" required maxlength="200">
+      </div>
+      <div class="field full">
+        <label for="complaint_type">Type of complaint</label>
+        <select id="complaint_type" name="complaint_type" required>
+          <option value="">Choose a complaint type</option>
+          <option>Result or scoring</option>
+          <option>Prize or payment</option>
+          <option>Player behaviour or cheating</option>
+          <option>Moderator or host</option>
+          <option>Privacy or my information</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="details">What happened</label>
+        <textarea id="details" name="details" required minlength="20" maxlength="5000"></textarea>
+      </div>
+      <div class="field full">
+        <label for="screenshot">Link to a screenshot or clip (optional)</label>
+        <input id="screenshot" name="screenshot" type="url" maxlength="500" placeholder="https://">
+      </div>
+      <div class="field full check">
+        <input id="accept" name="accept" type="checkbox" required>
+        <label for="accept">I've read the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a> and <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a></label>
+      </div>
+      <button class="submit" type="submit">Submit</button>
+    </form>
+    <p class="email-preference">Prefer email? Contact <a href="mailto:complaints@savagecabbagez.com">complaints@savagecabbagez.com</a>.</p>
+  </main>
+  <footer class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.78rem"><span>© SΛVΛGE CΛBBΛGEZ</span><span><a href="terms.html">Terms &amp; Conditions</a> · <a href="complaints.html" aria-current="page">Complaints</a></span></footer>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const message = document.getElementById("form-message");
+    if (params.get("success") === "1") {
+      message.textContent = "Thanks, we've received your complaint.";
+      message.className = "notice success";
+      message.hidden = false;
+    } else if (params.get("error")) {
+      message.textContent = "We couldn't submit the complaint. Please check the form and try again.";
+      message.className = "notice error";
+      message.hidden = false;
+    }
+  </script>
+</body>
+</html>
