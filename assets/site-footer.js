@@ -8,6 +8,7 @@
   if (!footer) return;
 
   footer.className = 'site-footer';
+  if (footer.parentElement !== document.body) document.body.appendChild(footer);
   footer.innerHTML = `
     <div class="custom-footer">
       <div class="footer-brand-column">

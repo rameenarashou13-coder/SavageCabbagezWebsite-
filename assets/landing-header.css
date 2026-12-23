@@ -1,9 +1,17 @@
+html,
+body {
+  width: 100%;
+  margin: 0;
+  overflow-x: clip;
+}
+
 @media (min-width: 761px) {
   .site-header {
     left: 0 !important;
-    width: 100% !important;
+    width: 100vw !important;
     max-width: none !important;
     margin: 0 !important;
+    transform: none !important;
     justify-content: flex-start !important;
     min-height: 82px !important;
     background: rgba(5, 5, 5, .72) !important;
@@ -106,8 +114,10 @@
 @media (max-width: 760px) {
   .site-header {
     left: 0 !important;
-    width: 100% !important;
+    width: 100vw !important;
     max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
     align-items: center !important;
     flex-direction: row !important;
     min-height: 72px !important;

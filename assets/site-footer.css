@@ -1,5 +1,8 @@
 .site-footer {
-  width: 100%;
+  position: relative;
+  left: 0;
+  width: 100vw;
+  margin: 0;
   border-top: 1px solid rgba(241, 184, 224, .18);
   background: rgba(5, 5, 5, .82);
 }
