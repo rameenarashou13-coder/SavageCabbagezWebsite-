@@ -6,6 +6,7 @@
 
 .site-footer .custom-footer {
   width: 100%;
+  max-width: none;
   min-height: 190px;
   margin: 0 auto;
   display: grid;

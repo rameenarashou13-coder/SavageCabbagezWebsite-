@@ -2,6 +2,8 @@
   .site-header {
     left: 0 !important;
     width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
     justify-content: flex-start !important;
     min-height: 82px !important;
     background: rgba(5, 5, 5, .72) !important;
