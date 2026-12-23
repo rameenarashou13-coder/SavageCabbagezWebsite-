@@ -141,13 +141,10 @@
     .brand-wordmark--footer { font-size: .85rem; }
 
     .nav {
-      position: absolute;
-      top: 50%;
-      right: max(24px, calc((100vw - 1120px) / 2));
       display: flex;
       align-items: center;
       gap: 46px;
-      transform: translateY(-50%);
+      margin-left: auto;
     }
 
     .nav a {
@@ -170,7 +167,7 @@
     .menu-toggle { display: none; }
 
     @media (max-width: 1250px) and (min-width: 761px) {
-      .nav { gap: 18px; }
+      .nav { position: absolute; top: 50%; right: 24px; gap: 18px; transform: translateY(-50%); }
       .nav a { font-size: .72rem; }
       .brand-wordmark--header { font-size: 1.1rem; letter-spacing: .16em; }
       .nav a:not(.nav-cta) { display: none; }
