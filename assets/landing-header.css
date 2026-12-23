@@ -12,8 +12,30 @@
   .site-header .brand {
     display: flex;
     align-items: center;
+    font-family: var(--body, "Segoe UI", Arial, sans-serif);
+    font-weight: 300;
     font-size: 1.3rem;
     letter-spacing: .22em;
+  }
+
+  .site-header .brand,
+  .site-header .brand-wordmark {
+    font-family: var(--body, "Segoe UI", Arial, sans-serif);
+    font-weight: 300;
+  }
+
+  .site-header .wordmark-pink,
+  .site-header .wordmark-lavender {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+  }
+
+  .site-header .wordmark-pink {
+    text-shadow: 0 0 5px currentColor, 0 0 12px rgba(241, 184, 224, .38);
+  }
+
+  .site-header .wordmark-lavender {
+    text-shadow: 0 0 5px currentColor, 0 0 12px rgba(185, 174, 228, .38);
   }
 
   .site-header .nav {

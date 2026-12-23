@@ -170,6 +170,26 @@
 
     .nav .nav-cta span { flex: 0 0 auto; }
 
+    .nav a[href="channels.html"],
+    .nav a[href="wordle-tournament.html"] {
+      font-family: var(--body);
+      font-weight: 300;
+      letter-spacing: .12em;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px currentColor;
+      text-transform: uppercase;
+    }
+
+    .nav a[href="channels.html"] {
+      color: var(--accent);
+      text-shadow: 0 0 5px currentColor, 0 0 12px rgba(241, 184, 224, .38);
+    }
+
+    .nav a[href="wordle-tournament.html"] {
+      color: var(--accent-secondary);
+      text-shadow: 0 0 5px currentColor, 0 0 12px rgba(185, 174, 228, .38);
+    }
+
     .menu-toggle { display: none; }
 
     @media (max-width: 1250px) and (min-width: 761px) {
