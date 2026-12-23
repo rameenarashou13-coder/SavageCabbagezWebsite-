@@ -5,14 +5,14 @@
 }
 
 .site-footer .custom-footer {
-  width: min(1120px, calc(100% - 48px));
+  width: 100%;
   min-height: 190px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.4fr .8fr 1fr;
   align-items: start;
   gap: 56px;
-  padding: 38px 0 30px;
+  padding: 38px 24px 30px;
   color: #c1b9ca;
 }
 
@@ -67,11 +67,11 @@
 
 @media (max-width: 760px) {
   .site-footer .custom-footer {
-    width: min(100% - 36px, 600px);
+    width: 100%;
     min-height: 0;
     grid-template-columns: 1fr 1fr;
     gap: 30px 22px;
-    padding: 34px 0 26px;
+    padding: 34px 18px 26px;
   }
 
   .site-footer .footer-brand-column {

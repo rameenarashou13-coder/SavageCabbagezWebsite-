@@ -1218,7 +1218,7 @@
       </button>
       <nav class="nav" id="main-nav" aria-label="Main navigation">
         <a href="channels.html">Channels</a>
-        <a href="wordle-tournament.html" target="_blank" rel="noopener noreferrer">Upcoming Tournament</a>
+        <a href="wordle-tournament.html" target="_blank" rel="noopener noreferrer">Tournaments</a>
         <a class="nav-cta" href="https://discord.gg/savage-squad" target="_blank" rel="noopener noreferrer">Join Discord <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
@@ -1593,6 +1593,7 @@
     });
 
     const startHeroVideo = () => {
+      heroVideo.defaultMuted = true;
       heroVideo.muted = true;
       heroVideo.play().then(() => {
         videoStatus.textContent = "";
@@ -1607,12 +1608,15 @@
       heroVideo.pause();
       updateVideoToggle(true);
     } else {
+      heroVideo.defaultMuted = true;
       heroVideo.muted = true;
-      heroVideo.load();
       startHeroVideo();
-      heroVideo.addEventListener("canplay", startHeroVideo, { once: true });
-      heroVideo.addEventListener("loadeddata", startHeroVideo, { once: true });
+      heroVideo.addEventListener("canplay", startHeroVideo);
+      heroVideo.addEventListener("loadeddata", startHeroVideo);
       window.addEventListener("load", startHeroVideo, { once: true });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && heroVideo.paused) startHeroVideo();
+      });
     }
 
     heroVideo.addEventListener("error", () => {
