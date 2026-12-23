@@ -1228,7 +1228,7 @@
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <video class="hero-video" id="hero-video" autoplay muted playsinline loop preload="metadata" aria-hidden="true">
+        <video class="hero-video" id="hero-video" autoplay muted playsinline loop preload="auto" aria-hidden="true">
           <source src="assets/hero-animation.mp4" type="video/mp4">
         </video>
         <div class="sparkles" aria-hidden="true">
@@ -1595,19 +1595,27 @@
       }
     });
 
+    const startHeroVideo = () => {
+      heroVideo.muted = true;
+      heroVideo.play().then(() => {
+        videoStatus.textContent = "";
+        updateVideoToggle(false);
+      }).catch(() => {
+        updateVideoToggle(true);
+        videoStatus.textContent = "The background animation could not be played in this browser.";
+      });
+    };
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       heroVideo.pause();
       updateVideoToggle(true);
     } else {
       heroVideo.muted = true;
-      const startHeroVideo = () => {
-        if (!heroVideo.paused) return;
-        playHeroVideo();
-      };
+      heroVideo.load();
+      startHeroVideo();
       heroVideo.addEventListener("canplay", startHeroVideo, { once: true });
       heroVideo.addEventListener("loadeddata", startHeroVideo, { once: true });
       window.addEventListener("load", startHeroVideo, { once: true });
-      if (heroVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) startHeroVideo();
     }
 
     heroVideo.addEventListener("error", () => {
@@ -1618,5 +1626,6 @@
     document.getElementById("year").textContent = String(new Date().getFullYear());
   </script>
   <script src="assets/same-tab-links.js"></script>
+  <script src="assets/site-footer.js"></script>
 </body>
 </html>
