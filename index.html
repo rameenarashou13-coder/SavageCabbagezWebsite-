@@ -1598,10 +1598,16 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       heroVideo.pause();
       updateVideoToggle(true);
-    } else if (heroVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
-      playHeroVideo();
     } else {
-      heroVideo.addEventListener("canplay", playHeroVideo, { once: true });
+      heroVideo.muted = true;
+      const startHeroVideo = () => {
+        if (!heroVideo.paused) return;
+        playHeroVideo();
+      };
+      heroVideo.addEventListener("canplay", startHeroVideo, { once: true });
+      heroVideo.addEventListener("loadeddata", startHeroVideo, { once: true });
+      window.addEventListener("load", startHeroVideo, { once: true });
+      if (heroVideo.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) startHeroVideo();
     }
 
     heroVideo.addEventListener("error", () => {
