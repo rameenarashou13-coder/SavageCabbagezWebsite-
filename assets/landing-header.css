@@ -1,5 +1,7 @@
 @media (min-width: 761px) {
   .site-header {
+    left: 0 !important;
+    width: 100% !important;
     justify-content: flex-start !important;
     min-height: 82px !important;
     background: rgba(5, 5, 5, .72) !important;
@@ -43,6 +45,11 @@
 @media (min-width: 761px) and (max-width: 1250px) {
   .site-header .nav { gap: 18px; }
   .site-header .nav a { font-size: .72rem; }
-  .site-header .nav a:not(.nav-cta) { display: none; }
   .site-header .brand { font-size: 1.1rem; letter-spacing: .16em; }
+}
+
+.site-header .nav a[href="terms.html"],
+.site-header .nav a[href="privacy-policy.html"],
+.site-header .nav a[href="complaints.html"] {
+  display: none !important;
 }
