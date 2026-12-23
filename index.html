@@ -100,7 +100,7 @@
       border-bottom: 1px solid var(--line);
       background: rgba(5, 5, 5, .72);
       backdrop-filter: blur(10px);
-      padding: 0 max(24px, calc((100vw - 1120px) / 2));
+      padding: 0 24px;
     }
 
     .brand {
@@ -158,11 +158,17 @@
     .nav a:hover, .nav a:focus-visible { color: var(--accent); }
 
     .nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 10px 15px;
       border: 1px solid var(--line);
       border-radius: 4px;
       color: var(--ink);
+      white-space: nowrap;
     }
+
+    .nav .nav-cta span { flex: 0 0 auto; }
 
     .menu-toggle { display: none; }
 
