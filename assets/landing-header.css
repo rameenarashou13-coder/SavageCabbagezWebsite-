@@ -38,16 +38,21 @@
 
   .site-header .nav a[href="channels.html"],
   .site-header .nav a[href="wordle-tournament.html"] {
+    font-family: var(--body, "Segoe UI", Arial, sans-serif);
+    font-weight: 300;
+    letter-spacing: .12em;
     -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 1px currentColor;
   }
 
   .site-header .nav a[href="channels.html"] {
     color: #F1B8E0;
+    text-shadow: 0 0 5px currentColor, 0 0 12px rgba(241, 184, 224, .38);
   }
 
   .site-header .nav a[href="wordle-tournament.html"] {
     color: #B9AEE4;
+    text-shadow: 0 0 5px currentColor, 0 0 12px rgba(185, 174, 228, .38);
   }
 
   .site-header .nav .nav-cta {
