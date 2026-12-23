@@ -30,8 +30,24 @@
   }
 
   .site-header .nav a {
-    font-size: .83rem;
-    font-weight: 700;
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .site-header .nav a[href="channels.html"],
+  .site-header .nav a[href="wordle-tournament.html"] {
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 1px currentColor;
+  }
+
+  .site-header .nav a[href="channels.html"] {
+    color: #F1B8E0;
+  }
+
+  .site-header .nav a[href="wordle-tournament.html"] {
+    color: #B9AEE4;
   }
 
   .site-header .nav .nav-cta {
@@ -44,7 +60,7 @@
 
 @media (min-width: 761px) and (max-width: 1250px) {
   .site-header .nav { gap: 18px; }
-  .site-header .nav a { font-size: .72rem; }
+  .site-header .nav a { font-size: .82rem; }
   .site-header .brand { font-size: 1.1rem; letter-spacing: .16em; }
 }
 
