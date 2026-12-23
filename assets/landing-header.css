@@ -67,7 +67,8 @@
     letter-spacing: .22em !important;
     -webkit-text-fill-color: transparent !important;
     -webkit-text-stroke: 1px currentColor !important;
-    text-transform: uppercase;
+    text-transform: uppercase !important;
+    white-space: nowrap;
   }
 
   .site-header .nav a[href="channels.html"] {
