@@ -2,7 +2,11 @@
   const header = document.querySelector('.site-header');
   const nav = header?.querySelector('.nav');
   if (!header || !nav) return;
-  if (header.parentElement !== document.body) document.body.appendChild(header);
+  if (header.parentElement !== document.body) {
+    const wrapper = header.closest('.wrap');
+    if (wrapper) document.body.insertBefore(header, wrapper);
+    else document.body.insertBefore(header, document.body.firstChild);
+  }
 
   nav.querySelectorAll('a').forEach((link) => {
     const href = link.getAttribute('href') || '';
